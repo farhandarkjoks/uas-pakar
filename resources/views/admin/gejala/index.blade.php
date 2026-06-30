@@ -3,77 +3,56 @@
 @section('title', 'Manajemen Gejala & Bobot Bayes')
 
 @section('content')
-<div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-    <div class="flex justify-between items-center mb-6">
-        <h2 class="text-xl font-semibold text-gray-800">Daftar Indikator Gejala</h2>
-        <button id="open-modal-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition duration-150 shadow-md shadow-indigo-200 hover:shadow-lg">
-            ➕ Tambah Gejala
-        </button>
-    </div>
-
-    <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse">
-            <thead>
-                <tr class="bg-gray-50 text-gray-600 text-xs uppercase tracking-wider border-b border-gray-100">
-                    <th class="py-3 px-4 font-semibold">Kode</th>
-                    <th class="py-3 px-4 font-semibold">Nama Indikator Gejala</th>
-                    <th class="py-3 px-4 font-semibold">Bobot Pakar (P(G|H))</th>
-                    <th class="py-3 px-4 text-center font-semibold">Aksi</th>
-                </tr>
-            </thead>
-            <tbody class="text-sm text-gray-700 divide-y divide-gray-100">
-                @forelse($gejalas as $gejala)
-                <tr class="hover:bg-gray-50/70 transition duration-150">
-                    <td class="py-3.5 px-4 font-bold text-indigo-600">{{ $gejala->kode_gejala }}</td>
-                    <td class="py-3.5 px-4">{{ $gejala->nama_gejala }}</td>
-                    <td class="py-3.5 px-4 font-medium">{{ $gejala->bobot }}</td>
-                    <td class="py-3.5 px-4 text-center">
-                        <div class="flex justify-center space-x-2">
-                            <button onclick="openEditModal({{ $gejala->id }})" 
-                                    class="text-blue-600 hover:text-blue-800 text-sm font-medium">
-                                Edit
-                            </button>
-                            <span class="text-gray-300">|</span>
-                            <button onclick="openDeleteModal({{ $gejala->id }}, '{{ $gejala->kode_gejala }}', '{{ $gejala->nama_gejala }}')" 
-                                    class="text-red-600 hover:text-red-800 text-sm font-medium">
-                                Hapus
-                            </button>
-                        </div>
-                    </td>
-                </tr>
-                @empty
-                <tr>
-                    <td colspan="4" class="py-8 text-center text-gray-400 italic">Belum ada data gejala. Silakan tambahkan.</td>
-                </tr>
-                @endforelse
-            </tbody>
-        </table>
-    </div>
-</div>
-
-<!-- ==================== TOAST NOTIFICATION ==================== -->
-<div id="toast" class="fixed top-4 right-4 z-50 hidden">
-    <div id="toast-content" class="bg-white rounded-xl shadow-2xl border p-4 min-w-[320px] max-w-md flex items-center justify-between">
-        <div class="flex items-center gap-3">
-            <div id="toast-icon" class="w-8 h-8 rounded-full flex items-center justify-center">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-            </div>
-            <div>
-                <p id="toast-title" class="text-sm font-semibold text-gray-800"></p>
-                <p id="toast-message" class="text-xs text-gray-500"></p>
-            </div>
+<div class="pt-20 space-y-6">
+    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl font-semibold text-gray-800">Daftar Gejala</h2>
+            <button id="open-modal-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition duration-150 shadow-md shadow-indigo-200 hover:shadow-lg">
+                ➕ Tambah Gejala
+            </button>
         </div>
-        <button onclick="closeToast()" class="text-gray-400 hover:text-gray-600 transition ml-4">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-            </svg>
-        </button>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-gray-50 text-gray-600 text-xs uppercase tracking-wider border-b border-gray-100">
+                        <th class="py-3 px-4 font-semibold">Kode</th>
+                        <th class="py-3 px-4 font-semibold">Nama Gejala</th>
+                        <th class="py-3 px-4 font-semibold">Bobot Pakar (P(G|H))</th>
+                        <th class="py-3 px-4 text-center font-semibold">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody class="text-sm text-gray-700 divide-y divide-gray-100">
+                    @forelse($gejalas as $gejala)
+                    <tr class="hover:bg-gray-50/70 transition duration-150">
+                        <td class="py-3.5 px-4 font-bold text-indigo-600">{{ $gejala->kode_gejala }}</td>
+                        <td class="py-3.5 px-4">{{ $gejala->nama_gejala }}</td>
+                        <td class="py-3.5 px-4 font-medium">{{ $gejala->bobot }}</td>
+                        <td class="py-3.5 px-4 text-center">
+                            <div class="flex justify-center space-x-2">
+                                <button onclick="openEditModal({{ $gejala->id }})" 
+                                        class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                                    Edit
+                                </button>
+                                <span class="text-gray-300">|</span>
+                                <button onclick="openDeleteModal({{ $gejala->id }}, '{{ $gejala->kode_gejala }}', '{{ $gejala->nama_gejala }}')" 
+                                        class="text-red-600 hover:text-red-800 text-sm font-medium">
+                                    Hapus
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    @empty
+                    <tr>
+                        <td colspan="4" class="py-8 text-center text-gray-400 italic">Belum ada data gejala. Silakan tambahkan.</td>
+                    </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
 
-<!-- ==================== MODAL TAMBAH GEJALA ==================== -->
 <div id="modal-gejala" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center">
     <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full mx-4 p-6 max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between border-b border-gray-200 pb-4 mb-4">
@@ -126,7 +105,6 @@
     </div>
 </div>
 
-<!-- ==================== MODAL EDIT GEJALA ==================== -->
 <div id="modal-edit-gejala" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center">
     <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full mx-4 p-6 max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between border-b border-gray-200 pb-4 mb-4">
@@ -180,7 +158,6 @@
     </div>
 </div>
 
-<!-- ==================== MODAL KONFIRMASI HAPUS ==================== -->
 <div id="modal-delete" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center">
     <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full mx-4 p-6">
         <div class="text-center">
@@ -214,7 +191,6 @@
     </div>
 </div>
 
-<!-- ==================== SCRIPT ==================== -->
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         // ===== MODAL TAMBAH =====
@@ -239,13 +215,6 @@
         // ===== MODAL DELETE =====
         const deleteModal = document.getElementById('modal-delete');
         const cancelDelete = document.getElementById('cancel-delete');
-
-        // ===== TOAST =====
-        const toast = document.getElementById('toast');
-        const toastContent = document.getElementById('toast-content');
-        const toastIcon = document.getElementById('toast-icon');
-        const toastTitle = document.getElementById('toast-title');
-        const toastMessage = document.getElementById('toast-message');
 
         // ===== BUKA MODAL TAMBAH =====
         if (openBtn) {
@@ -353,7 +322,9 @@
                 const bobot = parseFloat(bobotInput.value);
                 if (isNaN(bobot) || bobot < 0 || bobot > 1) {
                     e.preventDefault();
-                    showToast('error', 'Gagal!', 'Bobot harus antara 0 dan 1');
+                    if (typeof showToast === 'function') {
+                        showToast('error', 'Gagal!', 'Bobot harus antara 0 dan 1');
+                    }
                     return;
                 }
             });
@@ -365,22 +336,15 @@
                 const bobot = parseFloat(editBobot.value);
                 if (isNaN(bobot) || bobot < 0 || bobot > 1) {
                     e.preventDefault();
-                    showToast('error', 'Gagal!', 'Bobot harus antara 0 dan 1');
+                    if (typeof showToast === 'function') {
+                        showToast('error', 'Gagal!', 'Bobot harus antara 0 dan 1');
+                    }
                     return;
                 }
             });
         }
 
-        // ===== TAMPILKAN TOAST JIKA ADA SESSION =====
-        @if(session('success'))
-            showToast('success', 'Berhasil!', '{{ session('success') }}');
-        @endif
-
-        @if(session('error'))
-            showToast('error', 'Gagal!', '{{ session('error') }}');
-        @endif
-
-        // ===== TAMPILKAN MODAL JIKA ADA ERROR =====
+        // ===== TAMPILKAN MODAL JIKA ADA ERROR VALIDASI =====
         @if ($errors->any())
             @if(session('edit_id'))
                 editModal.classList.remove('hidden');
@@ -393,41 +357,6 @@
             @endif
         @endif
     });
-
-    // ===== FUNGSI TOAST =====
-    function showToast(type, title, message) {
-        const toast = document.getElementById('toast');
-        const toastContent = document.getElementById('toast-content');
-        const toastIcon = document.getElementById('toast-icon');
-        const toastTitle = document.getElementById('toast-title');
-        const toastMessage = document.getElementById('toast-message');
-
-        if (type === 'success') {
-            toastIcon.className = 'w-8 h-8 rounded-full flex items-center justify-center bg-green-100 text-green-600';
-            toastIcon.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
-            toastContent.className = 'bg-white rounded-xl shadow-2xl border border-green-200 p-4 min-w-[320px] max-w-md flex items-center justify-between';
-        } else {
-            toastIcon.className = 'w-8 h-8 rounded-full flex items-center justify-center bg-red-100 text-red-600';
-            toastIcon.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
-            toastContent.className = 'bg-white rounded-xl shadow-2xl border border-red-200 p-4 min-w-[320px] max-w-md flex items-center justify-between';
-        }
-
-        toastTitle.textContent = title;
-        toastMessage.textContent = message;
-        toast.classList.remove('hidden');
-        toast.classList.add('flex');
-
-        // Auto close setelah 4 detik
-        setTimeout(function() {
-            closeToast();
-        }, 4000);
-    }
-
-    function closeToast() {
-        const toast = document.getElementById('toast');
-        toast.classList.add('hidden');
-        toast.classList.remove('flex');
-    }
 
     // ===== FUNGSI OPEN EDIT MODAL =====
     function openEditModal(id) {
@@ -466,13 +395,13 @@
                 document.getElementById('edit_bobot_slider').value = bobot;
                 document.getElementById('edit_bobot_value').textContent = bobot.toFixed(2);
             } else {
-                showToast('error', 'Gagal!', 'Gagal mengambil data gejala');
+                if (typeof showToast === 'function') showToast('error', 'Gagal!', 'Gagal mengambil data gejala');
                 closeEditModal();
             }
         })
         .catch(error => {
             console.error('Error:', error);
-            showToast('error', 'Error!', 'Terjadi kesalahan saat mengambil data');
+            if (typeof showToast === 'function') showToast('error', 'Error!', 'Terjadi kesalahan saat mengambil data');
             closeEditModal();
         });
     }
@@ -500,7 +429,6 @@
     }
 </script>
 
-<!-- ==================== STYLE ==================== -->
 <style>
     #modal-gejala, #modal-edit-gejala, #modal-delete {
         animation: fadeIn 0.2s ease-in-out;
@@ -508,10 +436,6 @@
     
     #modal-gejala .bg-white, #modal-edit-gejala .bg-white, #modal-delete .bg-white {
         animation: slideUp 0.3s ease-in-out;
-    }
-
-    #toast {
-        animation: slideDown 0.3s ease-in-out;
     }
     
     @keyframes fadeIn {
@@ -527,17 +451,6 @@
         to {
             opacity: 1;
             transform: translateY(0) scale(1);
-        }
-    }
-
-    @keyframes slideDown {
-        from {
-            opacity: 0;
-            transform: translateY(-20px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
         }
     }
 </style>

@@ -26,6 +26,7 @@ class ProfileController extends Controller
      */
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
+        // 1. Update data utama (Name & Email)
         $request->user()->fill($request->validated());
 
         if ($request->user()->isDirty('email')) {
@@ -33,6 +34,13 @@ class ProfileController extends Controller
         }
 
         $request->user()->save();
+
+        // 2. Update atau Buat data di tabel profiles
+        // Kita menggunakan updateOrCreate agar jika record belum ada, akan dibuat otomatis
+        $request->user()->profile()->updateOrCreate(
+            ['user_id' => $request->user()->id],
+            $request->only(['no_sip', 'spesialisasi', 'alamat', 'no_hp'])
+        );
 
         return Redirect::route('profile.edit')->with('status', 'profile-updated');
     }

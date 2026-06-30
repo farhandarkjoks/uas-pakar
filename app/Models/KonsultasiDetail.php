@@ -9,22 +9,24 @@ class KonsultasiDetail extends Model
 {
     use HasFactory;
 
-    // Tentukan nama tabel yang benar
+    // Bagus, nama tabel di-override karena tidak menggunakan default jamak bahasa inggris
     protected $table = 'detail_konsultasis';
 
     protected $fillable = [
         'konsultasi_id',
         'gejala_id',
-        'bobot',
+        'bobot', // Menggunakan kolom bobot
     ];
 
     public function konsultasi()
     {
-        return $this->belongsTo(Konsultasi::class);
+        // Jika foreign key di tabel detail_konsultasis adalah 'konsultasi_id', ini sudah aman
+        return $this->belongsTo(Konsultasi::class, 'konsultasi_id');
     }
 
     public function gejala()
     {
-        return $this->belongsTo(Gejala::class);
+        // Jika foreign key di tabel detail_konsultasis adalah 'gejala_id', ini sudah aman
+        return $this->belongsTo(Gejala::class, 'gejala_id');
     }
 }
