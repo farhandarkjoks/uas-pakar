@@ -9,28 +9,31 @@ class Anak extends Model
 {
     use HasFactory;
 
+    /**
+     * Kolom yang dapat diisi secara massal (mass assignable).
+     */
     protected $fillable = [
-        'user_id',
-        'nama',
-        'jenis_kelamin',
-        'tanggal_lahir',
-        'umur',
-        'kelas',
-        'sekolah',
-        'alamat',
-        'nama_orangtua',
-        'no_telepon',
+        'user_id', 
+        'nama_anak', 
+        'usia', 
+        'jenis_kelamin'
     ];
 
-    // Relasi ke User
+    /**
+     * Relasi ke User (Pemilik data anak).
+     * Kita definisikan 'user_id' sebagai foreign key secara eksplisit.
+     */
     public function user()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'user_id', 'id');
     }
 
-    // Relasi ke Konsultasi
+    /**
+     * Relasi ke Konsultasi.
+     * Kita definisikan 'anak_id' sebagai foreign key secara eksplisit.
+     */
     public function konsultasis()
     {
-        return $this->hasMany(Konsultasi::class);
+        return $this->hasMany(Konsultasi::class, 'anak_id', 'id');
     }
 }

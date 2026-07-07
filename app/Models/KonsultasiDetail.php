@@ -9,24 +9,34 @@ class KonsultasiDetail extends Model
 {
     use HasFactory;
 
-    // Bagus, nama tabel di-override karena tidak menggunakan default jamak bahasa inggris
+    /**
+     * Nama tabel di database.
+     * Pastikan tabel di database Anda memang bernama 'detail_konsultasis'.
+     */
     protected $table = 'detail_konsultasis';
 
+    /**
+     * Properti yang dapat diisi secara massal (mass assignment).
+     */
     protected $fillable = [
         'konsultasi_id',
         'gejala_id',
-        'bobot', // Menggunakan kolom bobot
+        'bobot',
     ];
 
+    /**
+     * Relasi ke model Konsultasi.
+     */
     public function konsultasi()
     {
-        // Jika foreign key di tabel detail_konsultasis adalah 'konsultasi_id', ini sudah aman
         return $this->belongsTo(Konsultasi::class, 'konsultasi_id');
     }
 
+    /**
+     * Relasi ke model Gejala.
+     */
     public function gejala()
     {
-        // Jika foreign key di tabel detail_konsultasis adalah 'gejala_id', ini sudah aman
         return $this->belongsTo(Gejala::class, 'gejala_id');
     }
 }

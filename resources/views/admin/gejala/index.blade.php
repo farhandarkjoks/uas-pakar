@@ -1,50 +1,86 @@
 @extends('layouts.admin')
 
-@section('title', 'Manajemen Gejala & Bobot Bayes')
+@section('title', 'Manajemen Gejala')
 
 @section('content')
 <div class="pt-20 space-y-6">
-    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-        <div class="flex justify-between items-center mb-6">
-            <h2 class="text-xl font-semibold text-gray-800">Daftar Gejala</h2>
-            <button id="open-modal-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition duration-150 shadow-md shadow-indigo-200 hover:shadow-lg">
-                ➕ Tambah Gejala
-            </button>
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8 animate-fade-in">
+        <div>
+            <h3 class="text-3xl font-bold text-gray-800 flex items-center gap-3">
+                <span class="bg-gradient-to-br from-indigo-500 to-purple-600 p-2.5 rounded-xl text-white text-xl shadow-lg shadow-indigo-200">
+                    📋
+                </span>
+                Manajemen Gejala
+            </h3>
+            <p class="text-gray-500 text-sm mt-1 ml-1">Kelola daftar indikator gejala disleksia</p>
+        </div>
+        <button id="open-modal-btn" 
+                class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-6 py-2.5 rounded-xl hover:shadow-lg hover:shadow-indigo-200 transition-all duration-300 flex items-center gap-2 hover:-translate-y-0.5 font-medium animate-fade-in">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+            Tambah Gejala
+        </button>
+    </div>
+
+
+    <!-- Tabel -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden transition-all duration-300 hover:shadow-md animate-fade-in">
+        <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center">
+            <h4 class="font-semibold text-gray-700">Daftar Gejala</h4>
+            <span class="text-xs text-gray-400 bg-gray-50 px-3 py-1 rounded-full">{{ $gejalas->count() }} data</span>
         </div>
 
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
                 <thead>
-                    <tr class="bg-gray-50 text-gray-600 text-xs uppercase tracking-wider border-b border-gray-100">
-                        <th class="py-3 px-4 font-semibold">Kode</th>
-                        <th class="py-3 px-4 font-semibold">Nama Gejala</th>
-                        <th class="py-3 px-4 font-semibold">Bobot Pakar (P(G|H))</th>
-                        <th class="py-3 px-4 text-center font-semibold">Aksi</th>
+                    <tr class="bg-gradient-to-r from-gray-50 to-gray-100/50">
+                        <th class="px-6 py-3.5 text-xs font-bold text-gray-500 uppercase tracking-wider">Kode</th>
+                        <th class="px-6 py-3.5 text-xs font-bold text-gray-500 uppercase tracking-wider">Nama Gejala</th>
+                        <th class="px-6 py-3.5 text-xs font-bold text-gray-500 uppercase tracking-wider text-center">Aksi</th>
                     </tr>
                 </thead>
-                <tbody class="text-sm text-gray-700 divide-y divide-gray-100">
+                <tbody class="divide-y divide-gray-100">
                     @forelse($gejalas as $gejala)
-                    <tr class="hover:bg-gray-50/70 transition duration-150">
-                        <td class="py-3.5 px-4 font-bold text-indigo-600">{{ $gejala->kode_gejala }}</td>
-                        <td class="py-3.5 px-4">{{ $gejala->nama_gejala }}</td>
-                        <td class="py-3.5 px-4 font-medium">{{ $gejala->bobot }}</td>
-                        <td class="py-3.5 px-4 text-center">
-                            <div class="flex justify-center space-x-2">
+                    <tr class="hover:bg-indigo-50/30 transition-all duration-200 group">
+                        <td class="px-6 py-4">
+                            <span class="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-xs font-bold border border-indigo-200">
+                                {{ $gejala->kode_gejala }}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4">
+                            <span class="text-sm font-semibold text-gray-800">{{ $gejala->nama_gejala }}</span>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="flex items-center justify-center gap-1">
                                 <button onclick="openEditModal({{ $gejala->id }})" 
-                                        class="text-blue-600 hover:text-blue-800 text-sm font-medium">
-                                    Edit
+                                        class="p-2 text-indigo-600 hover:bg-indigo-50 rounded-lg transition-all duration-200 hover:scale-110" title="Edit">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                    </svg>
                                 </button>
-                                <span class="text-gray-300">|</span>
                                 <button onclick="openDeleteModal({{ $gejala->id }}, '{{ $gejala->kode_gejala }}', '{{ $gejala->nama_gejala }}')" 
-                                        class="text-red-600 hover:text-red-800 text-sm font-medium">
-                                    Hapus
+                                        class="p-2 text-red-500 hover:bg-red-50 rounded-lg transition-all duration-200 hover:scale-110" title="Hapus">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                    </svg>
                                 </button>
+                                <form id="delete-form-{{ $gejala->id }}" 
+                                      action="{{ route('admin.gejala.destroy', $gejala->id) }}" 
+                                      method="POST" 
+                                      style="display: none;">
+                                    @csrf 
+                                    @method('DELETE')
+                                </form>
                             </div>
                         </td>
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="4" class="py-8 text-center text-gray-400 italic">Belum ada data gejala. Silakan tambahkan.</td>
+                        <td colspan="3" class="px-6 py-16 text-center">
+                            <div class="text-6xl mb-4">📭</div>
+                            <p class="text-gray-500 font-medium">Belum ada data gejala</p>
+                            <p class="text-gray-400 text-sm mt-1">Klik tombol <span class="font-semibold text-indigo-600">"Tambah Gejala"</span> untuk menambahkan</p>
+                        </td>
                     </tr>
                     @endforelse
                 </tbody>
@@ -53,21 +89,18 @@
     </div>
 </div>
 
-<div id="modal-gejala" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full mx-4 p-6 max-h-[90vh] overflow-y-auto">
+<!-- ===== MODAL TAMBAH GEJALA ===== -->
+<div id="modal-gejala" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full mx-4 p-6 max-h-[90vh] overflow-y-auto transition-all scale-95 opacity-0 modal-enter">
         <div class="flex items-center justify-between border-b border-gray-200 pb-4 mb-4">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 bg-indigo-100 rounded-xl flex items-center justify-center text-xl">➕</div>
+                <div class="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center text-white text-xl">➕</div>
                 <div>
                     <h3 class="text-lg font-bold text-gray-800">Tambah Gejala Baru</h3>
                     <p class="text-xs text-gray-500">Isi data indikator gejala disleksia</p>
                 </div>
             </div>
-            <button id="close-modal-btn" class="p-2 hover:bg-gray-100 rounded-lg transition">
-                <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                </svg>
-            </button>
+            <button id="close-modal-btn" class="p-2 hover:bg-gray-100 rounded-lg transition text-gray-500 hover:text-gray-700">✕</button>
         </div>
 
         <form action="{{ route('admin.gejala.store') }}" method="POST" id="form-gejala">
@@ -75,51 +108,33 @@
             <div class="space-y-4">
                 <div>
                     <label class="block text-sm font-semibold text-gray-700 mb-1.5">Kode Gejala <span class="text-red-500">*</span></label>
-                    <input type="text" name="kode_gejala" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition outline-none text-sm" placeholder="Contoh: G001" required>
-                    <p class="text-xs text-gray-400 mt-1">Maksimal 10 karakter, unik</p>
+                    <input type="text" name="kode_gejala" class="w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition outline-none text-sm" placeholder="Contoh: G001" required>
                 </div>
-
                 <div>
                     <label class="block text-sm font-semibold text-gray-700 mb-1.5">Nama Indikator Gejala <span class="text-red-500">*</span></label>
-                    <input type="text" name="nama_gejala" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition outline-none text-sm" placeholder="Contoh: Kesulitan membaca kata" required>
+                    <input type="text" name="nama_gejala" class="w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition outline-none text-sm" placeholder="Contoh: Kesulitan membaca kata" required>
                 </div>
-
-                <div>
-                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">Bobot Pakar (P(G|H)) <span class="text-red-500">*</span></label>
-                    <div class="relative">
-                        <input type="number" id="bobot" name="bobot" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition outline-none text-sm" placeholder="0.00 - 1.00" step="0.01" min="0" max="1" required>
-                        <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-gray-400">(0-1)</span>
-                    </div>
-                    <div class="mt-1 flex items-center gap-2">
-                        <input type="range" id="bobot-slider" class="flex-1 accent-indigo-600" min="0" max="1" step="0.01" value="0.50">
-                        <span id="bobot-value" class="text-sm font-bold text-indigo-600 min-w-[40px] text-center">0.50</span>
-                    </div>
-                </div>
-
                 <div class="flex gap-3 pt-4 border-t border-gray-200">
-                    <button type="button" id="cancel-modal-btn" class="flex-1 px-4 py-2.5 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition font-medium text-sm">Batal</button>
-                    <button type="submit" class="flex-1 px-4 py-2.5 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition font-medium text-sm shadow-md shadow-indigo-200">💾 Simpan Gejala</button>
+                    <button type="button" id="cancel-modal-btn" class="flex-1 px-4 py-2.5 border border-gray-300 text-gray-700 rounded-xl hover:bg-gray-50 transition font-medium text-sm">Batal</button>
+                    <button type="submit" class="flex-1 px-4 py-2.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl hover:shadow-lg hover:shadow-indigo-200 transition-all duration-300 font-medium text-sm">💾 Simpan Gejala</button>
                 </div>
             </div>
         </form>
     </div>
 </div>
 
-<div id="modal-edit-gejala" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full mx-4 p-6 max-h-[90vh] overflow-y-auto">
+<!-- ===== MODAL EDIT GEJALA ===== -->
+<div id="modal-edit-gejala" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full mx-4 p-6 max-h-[90vh] overflow-y-auto transition-all scale-95 opacity-0 modal-enter">
         <div class="flex items-center justify-between border-b border-gray-200 pb-4 mb-4">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center text-xl">✏️</div>
+                <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center text-white text-xl">✏️</div>
                 <div>
                     <h3 class="text-lg font-bold text-gray-800">Edit Gejala</h3>
                     <p class="text-xs text-gray-500">Ubah data indikator gejala disleksia</p>
                 </div>
             </div>
-            <button id="close-edit-modal-btn" class="p-2 hover:bg-gray-100 rounded-lg transition">
-                <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                </svg>
-            </button>
+            <button id="close-edit-modal-btn" class="p-2 hover:bg-gray-100 rounded-lg transition text-gray-500 hover:text-gray-700">✕</button>
         </div>
 
         <form action="" method="POST" id="form-edit-gejala">
@@ -128,330 +143,197 @@
             <div class="space-y-4">
                 <div>
                     <label class="block text-sm font-semibold text-gray-700 mb-1.5">Kode Gejala <span class="text-red-500">*</span></label>
-                    <input type="text" id="edit_kode_gejala" name="kode_gejala" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition outline-none text-sm" required>
-                    <p class="text-xs text-gray-400 mt-1">Maksimal 10 karakter, unik</p>
+                    <input type="text" id="edit_kode_gejala" name="kode_gejala" class="w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition outline-none text-sm" required>
                 </div>
-
                 <div>
                     <label class="block text-sm font-semibold text-gray-700 mb-1.5">Nama Indikator Gejala <span class="text-red-500">*</span></label>
-                    <input type="text" id="edit_nama_gejala" name="nama_gejala" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition outline-none text-sm" required>
+                    <input type="text" id="edit_nama_gejala" name="nama_gejala" class="w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition outline-none text-sm" required>
                 </div>
-
-                <div>
-                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">Bobot Pakar (P(G|H)) <span class="text-red-500">*</span></label>
-                    <div class="relative">
-                        <input type="number" id="edit_bobot" name="bobot" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition outline-none text-sm" step="0.01" min="0" max="1" required>
-                        <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-gray-400">(0-1)</span>
-                    </div>
-                    <div class="mt-1 flex items-center gap-2">
-                        <input type="range" id="edit_bobot_slider" class="flex-1 accent-indigo-600" min="0" max="1" step="0.01">
-                        <span id="edit_bobot_value" class="text-sm font-bold text-indigo-600 min-w-[40px] text-center">0.50</span>
-                    </div>
-                </div>
-
                 <div class="flex gap-3 pt-4 border-t border-gray-200">
-                    <button type="button" id="cancel-edit-modal-btn" class="flex-1 px-4 py-2.5 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition font-medium text-sm">Batal</button>
-                    <button type="submit" class="flex-1 px-4 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-medium text-sm shadow-md shadow-blue-200">💾 Update Gejala</button>
+                    <button type="button" id="cancel-edit-modal-btn" class="flex-1 px-4 py-2.5 border border-gray-300 text-gray-700 rounded-xl hover:bg-gray-50 transition font-medium text-sm">Batal</button>
+                    <button type="submit" class="flex-1 px-4 py-2.5 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-xl hover:shadow-lg hover:shadow-blue-200 transition-all duration-300 font-medium text-sm">💾 Update Gejala</button>
                 </div>
             </div>
         </form>
     </div>
 </div>
 
-<div id="modal-delete" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full mx-4 p-6">
+<!-- ===== MODAL DELETE ===== -->
+<div id="modal-delete" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full mx-4 p-6 transition-all scale-95 opacity-0 modal-enter">
         <div class="text-center">
-            <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4 animate-pulse">
                 <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
                 </svg>
             </div>
             <h3 class="text-lg font-bold text-gray-900 mb-2">Konfirmasi Hapus</h3>
-            <p class="text-sm text-gray-500 mb-2">
-                Apakah Anda yakin ingin menghapus gejala:
-            </p>
-            <p class="text-sm font-semibold text-gray-800 mb-6" id="delete-gejala-info">
+            <p class="text-sm text-gray-500 mb-2">Apakah Anda yakin ingin menghapus gejala:</p>
+            <p class="text-sm font-semibold text-gray-800 mb-6">
                 <span id="delete-kode" class="text-indigo-600"></span> - <span id="delete-nama"></span>
             </p>
             <div class="flex gap-3 justify-center">
-                <button id="cancel-delete" 
-                        class="px-6 py-2.5 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition font-medium">
-                    Batal
-                </button>
+                <button id="cancel-delete" class="px-6 py-2.5 border border-gray-300 text-gray-700 rounded-xl hover:bg-gray-50 transition font-medium">Batal</button>
                 <form id="delete-form" action="" method="POST" class="inline">
                     @csrf
                     @method('DELETE')
-                    <button type="submit" 
-                            class="px-6 py-2.5 bg-red-600 text-white rounded-lg hover:bg-red-700 transition font-medium">
-                        Ya, Hapus
-                    </button>
+                    <button type="submit" class="px-6 py-2.5 bg-red-600 text-white rounded-xl hover:bg-red-700 transition font-medium shadow-md shadow-red-200">Ya, Hapus</button>
                 </form>
             </div>
         </div>
     </div>
 </div>
 
+<!-- ===== SCRIPT ===== -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         // ===== MODAL TAMBAH =====
         const modal = document.getElementById('modal-gejala');
-        const openBtn = document.getElementById('open-modal-btn');
-        const closeBtn = document.getElementById('close-modal-btn');
-        const cancelBtn = document.getElementById('cancel-modal-btn');
-        const form = document.getElementById('form-gejala');
-        const bobotInput = document.getElementById('bobot');
-        const bobotSlider = document.getElementById('bobot-slider');
-        const bobotValue = document.getElementById('bobot-value');
+        const openModalBtn = document.getElementById('open-modal-btn');
+        const closeModalBtns = document.querySelectorAll('#close-modal-btn, #cancel-modal-btn');
 
         // ===== MODAL EDIT =====
         const editModal = document.getElementById('modal-edit-gejala');
-        const closeEditBtn = document.getElementById('close-edit-modal-btn');
-        const cancelEditBtn = document.getElementById('cancel-edit-modal-btn');
-        const editForm = document.getElementById('form-edit-gejala');
-        const editBobot = document.getElementById('edit_bobot');
-        const editSlider = document.getElementById('edit_bobot_slider');
-        const editValue = document.getElementById('edit_bobot_value');
+        const closeEditBtns = document.querySelectorAll('#close-edit-modal-btn, #cancel-edit-modal-btn');
 
         // ===== MODAL DELETE =====
         const deleteModal = document.getElementById('modal-delete');
         const cancelDelete = document.getElementById('cancel-delete');
 
-        // ===== BUKA MODAL TAMBAH =====
-        if (openBtn) {
-            openBtn.addEventListener('click', function() {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-                document.body.style.overflow = 'hidden';
-            });
-        }
-
-        // ===== TUTUP MODAL TAMBAH =====
-        function closeModal() {
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            document.body.style.overflow = '';
-            form.reset();
-            bobotSlider.value = '0.50';
-            bobotValue.textContent = '0.50';
-            bobotInput.value = '';
-        }
-
-        if (closeBtn) closeBtn.addEventListener('click', closeModal);
-        if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
-
-        // ===== TUTUP MODAL EDIT =====
-        function closeEditModal() {
-            editModal.classList.add('hidden');
-            editModal.classList.remove('flex');
-            document.body.style.overflow = '';
-        }
-
-        if (closeEditBtn) closeEditBtn.addEventListener('click', closeEditModal);
-        if (cancelEditBtn) cancelEditBtn.addEventListener('click', closeEditModal);
-
-        // ===== TUTUP MODAL DELETE =====
-        function closeDeleteModal() {
-            deleteModal.classList.add('hidden');
-            deleteModal.classList.remove('flex');
-            document.body.style.overflow = '';
-        }
-
-        if (cancelDelete) cancelDelete.addEventListener('click', closeDeleteModal);
-
-        // ===== TUTUP MODAL KLIK LUAR =====
-        modal.addEventListener('click', function(e) {
-            if (e.target === this) closeModal();
-        });
-
-        editModal.addEventListener('click', function(e) {
-            if (e.target === this) closeEditModal();
-        });
-
-        deleteModal.addEventListener('click', function(e) {
-            if (e.target === this) closeDeleteModal();
-        });
-
-        // ===== TUTUP DENGAN ESC =====
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                if (!modal.classList.contains('hidden')) closeModal();
-                if (!editModal.classList.contains('hidden')) closeEditModal();
-                if (!deleteModal.classList.contains('hidden')) closeDeleteModal();
+        // Fungsi untuk animasi modal masuk
+        function showModal(el) {
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+            const content = el.querySelector('.bg-white');
+            if (content) {
+                setTimeout(() => {
+                    content.classList.remove('scale-95', 'opacity-0');
+                    content.classList.add('scale-100', 'opacity-100');
+                }, 50);
             }
+        }
+
+        function hideModal(el) {
+            const content = el.querySelector('.bg-white');
+            if (content) {
+                content.classList.remove('scale-100', 'opacity-100');
+                content.classList.add('scale-95', 'opacity-0');
+                setTimeout(() => {
+                    el.classList.add('hidden');
+                    el.classList.remove('flex');
+                }, 200);
+            } else {
+                el.classList.add('hidden');
+                el.classList.remove('flex');
+            }
+        }
+
+        // Buka modal tambah
+        if (openModalBtn) {
+            openModalBtn.addEventListener('click', () => showModal(modal));
+        }
+
+        // Tutup modal tambah
+        closeModalBtns.forEach(btn => {
+            btn.addEventListener('click', () => hideModal(modal));
         });
 
-        // ===== SLIDER BOBOT TAMBAH =====
-        if (bobotSlider && bobotValue && bobotInput) {
-            bobotSlider.addEventListener('input', function() {
-                const value = parseFloat(this.value).toFixed(2);
-                bobotValue.textContent = value;
-                bobotInput.value = value;
-            });
+        // Tutup modal edit
+        closeEditBtns.forEach(btn => {
+            btn.addEventListener('click', () => hideModal(editModal));
+        });
 
-            bobotInput.addEventListener('input', function() {
-                let value = parseFloat(this.value);
-                if (isNaN(value)) value = 0;
-                if (value < 0) value = 0;
-                if (value > 1) value = 1;
-                bobotSlider.value = value;
-                bobotValue.textContent = value.toFixed(2);
-            });
+        // Tutup modal delete
+        if (cancelDelete) {
+            cancelDelete.addEventListener('click', () => hideModal(deleteModal));
         }
 
-        // ===== SLIDER BOBOT EDIT =====
-        if (editSlider && editValue && editBobot) {
-            editSlider.addEventListener('input', function() {
-                const value = parseFloat(this.value).toFixed(2);
-                editValue.textContent = value;
-                editBobot.value = value;
+        // Klik di luar modal untuk tutup
+        [modal, editModal, deleteModal].forEach(el => {
+            el.addEventListener('click', function(e) {
+                if (e.target === this) hideModal(this);
             });
+        });
 
-            editBobot.addEventListener('input', function() {
-                let value = parseFloat(this.value);
-                if (isNaN(value)) value = 0;
-                if (value < 0) value = 0;
-                if (value > 1) value = 1;
-                editSlider.value = value;
-                editValue.textContent = value.toFixed(2);
+        // ===== NOTIFIKASI DARI SESSION =====
+        @if(session('success'))
+            Swal.fire({
+                icon: 'success',
+                title: 'Berhasil!',
+                text: '{{ session('success') }}',
+                timer: 3000,
+                timerProgressBar: true,
+                showConfirmButton: true,
+                confirmButtonColor: '#4f46e5',
+                confirmButtonText: 'OK',
+                position: 'center',
+                backdrop: 'rgba(0,0,0,0.4)',
+                showClass: { popup: 'animate__animated animate__bounceIn' },
+                hideClass: { popup: 'animate__animated animate__bounceOut' }
             });
-        }
-
-        // ===== SUBMIT FORM TAMBAH =====
-        if (form) {
-            form.addEventListener('submit', function(e) {
-                const bobot = parseFloat(bobotInput.value);
-                if (isNaN(bobot) || bobot < 0 || bobot > 1) {
-                    e.preventDefault();
-                    if (typeof showToast === 'function') {
-                        showToast('error', 'Gagal!', 'Bobot harus antara 0 dan 1');
-                    }
-                    return;
-                }
-            });
-        }
-
-        // ===== SUBMIT FORM EDIT =====
-        if (editForm) {
-            editForm.addEventListener('submit', function(e) {
-                const bobot = parseFloat(editBobot.value);
-                if (isNaN(bobot) || bobot < 0 || bobot > 1) {
-                    e.preventDefault();
-                    if (typeof showToast === 'function') {
-                        showToast('error', 'Gagal!', 'Bobot harus antara 0 dan 1');
-                    }
-                    return;
-                }
-            });
-        }
-
-        // ===== TAMPILKAN MODAL JIKA ADA ERROR VALIDASI =====
-        @if ($errors->any())
-            @if(session('edit_id'))
-                editModal.classList.remove('hidden');
-                editModal.classList.add('flex');
-                document.body.style.overflow = 'hidden';
-            @else
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-                document.body.style.overflow = 'hidden';
-            @endif
         @endif
-    });
 
-    // ===== FUNGSI OPEN EDIT MODAL =====
-    function openEditModal(id) {
-        const editModal = document.getElementById('modal-edit-gejala');
-        const editForm = document.getElementById('form-edit-gejala');
-        
-        editForm.action = `/admin/gejala/${id}`;
-        
-        document.getElementById('edit_kode_gejala').value = 'Loading...';
-        document.getElementById('edit_nama_gejala').value = 'Loading...';
-        document.getElementById('edit_bobot').value = '';
-        
-        editModal.classList.remove('hidden');
-        editModal.classList.add('flex');
-        document.body.style.overflow = 'hidden';
-        
-        fetch(`/admin/gejala/${id}/edit`, {
-            headers: {
-                'X-Requested-With': 'XMLHttpRequest',
-                'Accept': 'application/json'
-            }
-        })
-        .then(response => {
-            if (!response.ok) {
-                throw new Error('Network response was not ok: ' + response.status);
-            }
-            return response.json();
-        })
-        .then(data => {
-            if (data.success) {
+        @if(session('error'))
+            Swal.fire({
+                icon: 'error',
+                title: 'Gagal!',
+                text: '{{ session('error') }}',
+                timer: 3000,
+                timerProgressBar: true,
+                showConfirmButton: true,
+                confirmButtonColor: '#dc2626',
+                confirmButtonText: 'OK',
+                position: 'center',
+                backdrop: 'rgba(0,0,0,0.4)',
+                showClass: { popup: 'animate__animated animate__headShake' },
+                hideClass: { popup: 'animate__animated animate__bounceOut' }
+            });
+        @endif
+
+        // ===== OPEN EDIT MODAL (AJAX) =====
+        window.openEditModal = function(id) {
+            const editForm = document.getElementById('form-edit-gejala');
+            editForm.action = `/admin/gejala/${id}`;
+
+            fetch(`/admin/gejala/${id}/edit`, {
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            })
+            .then(res => res.json())
+            .then(data => {
                 document.getElementById('edit_kode_gejala').value = data.gejala.kode_gejala;
                 document.getElementById('edit_nama_gejala').value = data.gejala.nama_gejala;
-                
-                const bobot = parseFloat(data.gejala.bobot);
-                document.getElementById('edit_bobot').value = bobot;
-                document.getElementById('edit_bobot_slider').value = bobot;
-                document.getElementById('edit_bobot_value').textContent = bobot.toFixed(2);
-            } else {
-                if (typeof showToast === 'function') showToast('error', 'Gagal!', 'Gagal mengambil data gejala');
-                closeEditModal();
-            }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            if (typeof showToast === 'function') showToast('error', 'Error!', 'Terjadi kesalahan saat mengambil data');
-            closeEditModal();
-        });
-    }
+                showModal(editModal);
+            })
+            .catch(err => {
+                console.error('Gagal load data:', err);
+                alert('Gagal mengambil data gejala');
+            });
+        };
 
-    // ===== FUNGSI OPEN DELETE MODAL =====
-    function openDeleteModal(id, kode, nama) {
-        const deleteModal = document.getElementById('modal-delete');
-        const deleteForm = document.getElementById('delete-form');
-        
-        deleteForm.action = `/admin/gejala/${id}`;
-        document.getElementById('delete-kode').textContent = kode;
-        document.getElementById('delete-nama').textContent = nama;
-        
-        deleteModal.classList.remove('hidden');
-        deleteModal.classList.add('flex');
-        document.body.style.overflow = 'hidden';
-    }
-
-    // ===== FUNGSI CLOSE EDIT MODAL (global) =====
-    function closeEditModal() {
-        const editModal = document.getElementById('modal-edit-gejala');
-        editModal.classList.add('hidden');
-        editModal.classList.remove('flex');
-        document.body.style.overflow = '';
-    }
+        // ===== OPEN DELETE MODAL =====
+        window.openDeleteModal = function(id, kode, nama) {
+            document.getElementById('delete-form').action = `/admin/gejala/${id}`;
+            document.getElementById('delete-kode').textContent = kode;
+            document.getElementById('delete-nama').textContent = nama;
+            showModal(deleteModal);
+        };
+    });
 </script>
 
 <style>
-    #modal-gejala, #modal-edit-gejala, #modal-delete {
-        animation: fadeIn 0.2s ease-in-out;
-    }
-    
-    #modal-gejala .bg-white, #modal-edit-gejala .bg-white, #modal-delete .bg-white {
-        animation: slideUp 0.3s ease-in-out;
-    }
+    [x-cloak] { display: none !important; }
     
     @keyframes fadeIn {
-        from { opacity: 0; }
-        to { opacity: 1; }
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
     }
-    
-    @keyframes slideUp {
-        from {
-            opacity: 0;
-            transform: translateY(20px) scale(0.95);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
+    .animate-fade-in {
+        animation: fadeIn 0.5s ease-out forwards;
     }
+    .animate-fade-in:nth-child(2) { animation-delay: 0.1s; }
+    .animate-fade-in:nth-child(3) { animation-delay: 0.2s; }
+    .animate-fade-in:nth-child(4) { animation-delay: 0.3s; }
 </style>
 @endsection

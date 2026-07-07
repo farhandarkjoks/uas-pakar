@@ -16,7 +16,12 @@ class IsAdmin
             return $next($request);
         }
 
-        // Jika bukan admin, tendang ke halaman dashboard utama user biasa
-        return redirect('/dashboard')->with('error', 'Anda tidak memiliki akses ke halaman tersebut.');
+        // Jika bukan admin, tendang ke halaman dashboard user
+        if (Auth::check()) {
+            return redirect('/user/dashboard')->with('error', 'Anda tidak memiliki akses ke halaman tersebut.');
+        }
+
+        // Jika belum login, redirect ke halaman login
+        return redirect('/login')->with('error', 'Silakan login terlebih dahulu.');
     }
 }

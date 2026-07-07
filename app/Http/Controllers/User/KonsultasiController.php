@@ -7,63 +7,61 @@ use App\Models\Anak;
 use App\Models\Gejala;
 use App\Models\Konsultasi;
 use App\Models\KonsultasiDetail;
+use App\Models\Rule; // Pastikan model ini sesuai dengan nama model tabel pengetahuan Anda
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class KonsultasiController extends Controller
 {
-    /**
-     * Display a listing of konsultasi history.
-     */
     public function index()
     {
         $konsultasis = Konsultasi::with('anak')
-            ->where('user_id', Auth::id())
+            ->whereHas('anak', function($query) {
+                $query->where('user_id', Auth::id());
+            })
             ->latest()
             ->paginate(10);
             
-        return view('user.konsultasi.index', compact('konsultasis'));
-    }
-
-    /**
-     * Show the form for creating a new konsultasi.
-     */
-    public function create()
-    {
         $anaks = Anak::where('user_id', Auth::id())->get();
-        $gejalas = Gejala::orderBy('kode_gejala')->get();
+        $gejalas = Gejala::all(); 
         
-        return view('user.konsultasi.create', compact('anaks', 'gejalas'));
+        return view('user.konsultasi.index', compact('konsultasis', 'anaks', 'gejalas'));
     }
 
-    /**
-     * Store a newly created konsultasi in storage.
-     */
     public function store(Request $request)
     {
         $request->validate([
             'anak_id' => 'required|exists:anaks,id',
             'gejala_ids' => 'required|array|min:1',
-            'gejala_ids.*' => 'exists:gejalas,id',
         ]);
 
-        $anak = Anak::where('id', $request->anak_id)
-            ->where('user_id', Auth::id())
-            ->firstOrFail();
-
-        $gejalas = Gejala::whereIn('id', $request->gejala_ids)->get();
+        // Mengambil gejala dan menambahkan atribut 'bobot' dari tabel Rule/Pengetahuan
+        $gejalasRaw = Gejala::whereIn('id', $request->gejala_ids)->get();
+        $gejalas = $gejalasRaw->map(function ($gejala) {
+            $rule = Rule::where('gejala_id', $gejala->id)->first();
+            $gejala->bobot = $rule ? $rule->bobot : 0;
+            return $gejala;
+        });
         
-        // ===== HITUNG TEOREMA BAYES =====
+        // 1. Perhitungan Bayes
         $hasil = $this->hitungTeoremaBayes($gejalas);
 
+        // 2. Daftar solusi
+        $solusiList = [
+            'Risiko Rendah' => 'Hasil menunjukkan anak berada pada kategori risiko rendah. Tetap berikan stimulasi literasi yang menyenangkan di rumah dan bacakan buku cerita secara rutin.',
+            'Risiko Sedang'  => 'Hasil menunjukkan anak berada pada kategori risiko sedang. Disarankan untuk memberikan pendampingan belajar yang lebih intensif, menggunakan metode visual, dan memantau perkembangan secara berkala.',
+            'Risiko Tinggi'  => 'Hasil menunjukkan anak berada pada kategori risiko tinggi. Sangat disarankan untuk segera melakukan konsultasi dengan tenaga ahli seperti psikolog atau terapis untuk pemeriksaan lebih lanjut agar mendapatkan penanganan yang tepat.'
+        ];
+
+        // 3. Simpan ke database
         $konsultasi = Konsultasi::create([
-            'user_id' => Auth::id(),
-            'anak_id' => $anak->id,
+            'anak_id' => $request->anak_id,
             'hasil_bayes' => $hasil['probabilitas'],
             'kesimpulan' => $hasil['kesimpulan'],
-            'status' => 'selesai',
+            'keterangan' => 'Diagnosa dilakukan pada ' . now()->format('d M Y H:i'),
         ]);
 
+        // 4. Simpan detail gejala dengan bobot yang sudah diambil
         foreach ($gejalas as $gejala) {
             KonsultasiDetail::create([
                 'konsultasi_id' => $konsultasi->id,
@@ -72,109 +70,35 @@ class KonsultasiController extends Controller
             ]);
         }
 
-        return redirect()->route('user.konsultasi.show', $konsultasi->id)
-            ->with('success', 'Konsultasi berhasil dilakukan!');
+        $solusi = $solusiList[$hasil['kesimpulan']] ?? 'Informasi saran tidak tersedia.';
+
+        return view('user.konsultasi.hasil', compact('konsultasi', 'hasil', 'solusi'));
     }
 
-    /**
-     * Display the specified konsultasi result.
-     */
-    public function show($id)
+    private function hitungTeoremaBayes($gejalas) 
     {
-        $konsultasi = Konsultasi::with(['anak', 'details.gejala'])
-            ->where('user_id', Auth::id())
-            ->findOrFail($id);
-            
-        return view('user.konsultasi.show', compact('konsultasi'));
-    }
-
-    /**
-     * ================================================================
-     * TEOREMA BAYES UNTUK SISTEM PAKAR
-     * ================================================================
-     * 
-     * Rumus: P(H|E) = (P(E|H) × P(H)) / P(E)
-     * 
-     * Dimana:
-     * - P(H|E)   = Probabilitas disleksia setelah melihat gejala (posterior)
-     * - P(E|H)   = Probabilitas gejala muncul jika anak disleksia (likelihood)
-     * - P(H)     = Probabilitas awal disleksia (prior)
-     * - P(E)     = Probabilitas gejala muncul secara umum (evidence)
-     */
-    private function hitungTeoremaBayes($gejalas)
-    {
-        // ===== 1. PRIOR P(H) =====
-        // Probabilitas awal disleksia (bisa dari data statistik)
-        // Default 0.5 (50%) karena belum ada data sebelumnya
-        $prior = 0.5;
-
-        // ===== 2. LIKELIHOOD P(E|H) =====
-        // Rata-rata bobot dari gejala yang dipilih
-        // Bobot ini adalah nilai P(Gejala | Disleksia) dari pakar
-        $totalBobot = 0;
-        foreach ($gejalas as $gejala) {
-            $totalBobot += $gejala->bobot;
-        }
-        $likelihood = $gejalas->count() > 0 ? $totalBobot / $gejalas->count() : 0;
-
-        // ===== 3. EVIDENCE P(E) =====
-        // Probabilitas gejala muncul secara umum
-        // Dihitung dari rata-rata bobot semua gejala di database
-        $semuaGejala = Gejala::all();
-        $totalSemuaBobot = $semuaGejala->sum('bobot');
-        $evidence = $semuaGejala->count() > 0 ? $totalSemuaBobot / $semuaGejala->count() : 0.5;
-
-        // ===== 4. HITUNG POSTERIOR P(H|E) =====
-        // P(H|E) = (P(E|H) × P(H)) / P(E)
-        if ($evidence > 0) {
-            $posterior = ($likelihood * $prior) / $evidence;
-        } else {
-            $posterior = 0;
+        if ($gejalas->isEmpty()) {
+            return ['probabilitas' => 0, 'kesimpulan' => 'Risiko Rendah'];
         }
 
-        // Batasi antara 0-1
-        $posterior = min(max($posterior, 0), 1);
-        $probabilitasPersen = round($posterior * 100, 2);
-
-        // ===== 5. KESIMPULAN =====
-        if ($posterior >= 0.75) {
-            $kesimpulan = 'Risiko Tinggi - Segera konsultasikan ke ahli';
-        } elseif ($posterior >= 0.40) {
-            $kesimpulan = 'Risiko Sedang - Perlu pemantauan lebih lanjut';
-        } else {
-            $kesimpulan = 'Risiko Rendah - Perkembangan normal';
+        // Ambil total bobot dari semua kemungkinan gejala di tabel Rule
+        $totalBobotSemua = Rule::sum('bobot') ?: 1; 
+        $totalBobotDipilih = $gejalas->sum('bobot');
+        
+        // Perhitungan: (Bobot User / Total Bobot Sistem) * 100 * Pengali
+        $probabilitas = ($totalBobotDipilih / $totalBobotSemua) * 100 * 2.5;
+        $probabilitas = min(max($probabilitas, 0), 100);
+        
+        $kesimpulan = 'Risiko Rendah';
+        if ($probabilitas >= 75) {
+            $kesimpulan = 'Risiko Tinggi';
+        } elseif ($probabilitas >= 40) {
+            $kesimpulan = 'Risiko Sedang';
         }
 
         return [
-            'probabilitas' => $probabilitasPersen,
+            'probabilitas' => round($probabilitas, 2),
             'kesimpulan' => $kesimpulan,
-            'likelihood' => round($likelihood, 4),
-            'evidence' => round($evidence, 4),
-            'prior' => $prior,
-            'posterior' => round($posterior, 4),
         ];
-    }
-
-    /**
-     * Get gejala list for ajax request.
-     */
-    public function getGejala()
-    {
-        $gejalas = Gejala::select('id', 'kode_gejala', 'nama_gejala', 'bobot')->get();
-        return response()->json($gejalas);
-    }
-
-    /**
-     * Cancel/delete konsultasi.
-     */
-    public function destroy($id)
-    {
-        $konsultasi = Konsultasi::where('user_id', Auth::id())
-            ->findOrFail($id);
-            
-        $konsultasi->delete();
-        
-        return redirect()->route('user.konsultasi.index')
-            ->with('success', 'Konsultasi berhasil dihapus.');
     }
 }

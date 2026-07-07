@@ -12,7 +12,6 @@ class Gejala extends Model
     protected $fillable = [
         'kode_gejala',
         'nama_gejala',
-        'bobot',
     ];
 
     // Relasi ke KonsultasiDetail dengan nama tabel yang benar
