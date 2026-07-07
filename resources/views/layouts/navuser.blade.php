@@ -8,7 +8,9 @@
                   Disleksia Detector
                 </span>
             </div>
-
+<main>
+    @yield('content')
+</main>
             <!-- Menu User - Tengah -->
             <div class="hidden md:flex items-center gap-1">
                 <a href="{{ route('user.dashboard') }}" 

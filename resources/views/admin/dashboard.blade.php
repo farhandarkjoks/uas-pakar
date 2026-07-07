@@ -261,4 +261,26 @@
         </div>
     </div>
 </div>
+<!-- ===== TAMBAHKAN CSS INI UNTUK PERBAIKAN SPASI ===== -->
+<style>
+    /* Perbaikan jarak untuk dashboard */
+    .space-y-8 {
+        padding-top: 5rem !important;
+        padding-bottom: 10rem !important;
+    }
+    
+    /* Tambahan jarak pada card statistik */
+    .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-4.gap-6 {
+        margin-top: 1.5rem !important;
+        margin-bottom: 1.5rem !important;
+    }
+    
+    /* Responsif */
+    @media (max-width: 640px) {
+        .space-y-8 {
+            padding-top: 5.5rem !important;
+            padding-bottom: 12rem !important;
+        }
+    }
+</style>
 @endsection

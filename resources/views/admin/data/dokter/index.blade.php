@@ -405,5 +405,16 @@
     <style>
         [x-cloak] { display: none !important; }
     </style>
+    
 </div>
+<!-- ===== TAMBAHKAN CSS INI UNTUK MEMPERKECIL LATAR ===== -->
+<style>
+    /* Perkecil latar halaman data dokter */
+    .p-6 {
+   
+        padding-top: 3.5rem !important;
+    }
+    
+
+</style>
 @endsection

@@ -91,4 +91,24 @@
         </div>
     </div>
 </div>
+<!-- ===== TAMBAHKAN CSS INI UNTUK PERBAIKAN SPASI ===== -->
+<style>
+    /* Riwayat konsultasi spacing fix */
+    .p-6 {
+        padding-top: 5rem !important;
+        padding-bottom: 12rem !important;
+    }
+    
+    .bg-white.rounded-xl.shadow-sm {
+        margin-bottom: 6rem !important;
+    }
+    
+    /* Responsif */
+    @media (max-width: 640px) {
+        .p-6 {
+            padding-top: 5.5rem !important;
+            padding-bottom: 15rem !important;
+        }
+    }
+</style>
 @endsection

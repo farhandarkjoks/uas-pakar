@@ -3,7 +3,7 @@
 @section('title', 'Data Penyakit')
 
 @section('content')
-<div class="p-6" x-data="{ 
+<div class="p-6 pb-20" x-data="{ 
     showModal: {{ $errors->any() ? 'true' : 'false' }},
     editMode: false,
     isSubmitting: false,
@@ -41,14 +41,14 @@
             <p class="text-gray-500 text-sm mt-1">Kelola jenis penyakit / tingkat kecanduan yang terdaftar di sistem</p>
         </div>
         <button @click="openModal(false)" 
-                class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-6 py-2.5 rounded-xl hover:shadow-lg hover:shadow-indigo-200 transition-all duration-300 flex items-center gap-2 hover:-translate-y-0.5 font-medium">
+                class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-6 py-2.5 rounded-xl hover:shadow-lg hover:shadow-indigo-200 transition-all duration-300 flex items-center gap-2 hover:-translate-y-0.5 font-medium whitespace-nowrap">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
             Tambah Penyakit
         </button>
     </div>
 
     <!-- Tabel -->
-    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden transition-all duration-300 hover:shadow-md">
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden transition-all duration-300 hover:shadow-md mb-12">
         <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center">
             <h4 class="font-semibold text-gray-700">Daftar Penyakit</h4>
             <span class="text-xs text-gray-400 bg-gray-50 px-3 py-1 rounded-full">{{ $penyakits->count() }} data</span>
@@ -118,6 +118,9 @@
                 </tbody>
             </table>
         </div>
+        
+        <!-- Spacer tambahan di dalam tabel -->
+        <div class="h-4"></div>
     </div>
 
     <!-- ===== MODAL FORM ===== -->
@@ -207,7 +210,6 @@
 <!-- SweetAlert2 + Notifikasi -->
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
-    // Fungsi confirm delete
     function confirmDelete(id, name) {
         Swal.fire({
             title: 'Konfirmasi Hapus',
@@ -232,7 +234,6 @@
         });
     }
 
-    // Notifikasi dari session
     document.addEventListener('DOMContentLoaded', function() {
         @if(session('success'))
             Swal.fire({
@@ -277,6 +278,27 @@
         @endif
     });
 </script>
+<!-- ===== TAMBAHKAN CSS INI UNTUK PERBAIKAN SPASI ===== -->
+<style>
+    /* Perbaiki posisi konten utama agar tidak kepotong navbar */
+    .p-6 {
+        padding-top: 5rem !important;
+        padding-bottom: 12rem !important;
+    }
+    
+    /* Tambahan untuk container tabel */
+    .bg-white.rounded-2xl {
+        margin-bottom: 6rem !important;
+    }
+    
+    /* Responsif untuk mobile */
+    @media (max-width: 768px) {
+        .p-6 {
+            padding-bottom: 15rem !important;
+            padding-top: 5.5rem !important;
+        }
+    }
+</style>
 
 <style>
     [x-cloak] { display: none !important; }
@@ -291,5 +313,6 @@
     .animate-fade-in:nth-child(2) { animation-delay: 0.1s; }
     .animate-fade-in:nth-child(3) { animation-delay: 0.2s; }
     .animate-fade-in:nth-child(4) { animation-delay: 0.3s; }
+    
 </style>
 @endsection

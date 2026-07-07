@@ -97,3 +97,50 @@
         });
     </script>
 </x-app-layout>
+
+<!-- ===== FIX NAVBAR BERDASARKAN ROLE ===== -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const role = '{{ auth()->user()->role }}';
+        
+        // Ambil semua navbar
+        const navs = document.querySelectorAll('nav');
+        
+        // Tampilkan semua navbar dulu
+        navs.forEach(nav => {
+            nav.style.display = '';
+        });
+        
+        if (role === 'admin') {
+            // Sembunyikan navbar yang ada menu user (Konsultasi, Riwayat Diagnosa, Profil Anak)
+            navs.forEach(nav => {
+                const text = nav.innerHTML;
+                if (text.includes('Konsultasi') || 
+                    text.includes('Riwayat Diagnosa') || 
+                    text.includes('Profil Anak')) {
+                    // Cek apakah ini navbar user (tidak ada menu admin)
+                    if (!text.includes('Data Penyakit') && 
+                        !text.includes('admin.dashboard') && 
+                        !text.includes('Riwayat Konsultasi')) {
+                        nav.style.display = 'none';
+                    }
+                }
+            });
+        } else {
+            // Sembunyikan navbar yang ada menu admin
+            navs.forEach(nav => {
+                const text = nav.innerHTML;
+                if (text.includes('Data Penyakit') || 
+                    text.includes('admin.dashboard') || 
+                    text.includes('Riwayat Konsultasi')) {
+                    // Cek apakah ini navbar admin (tidak ada menu user)
+                    if (!text.includes('Konsultasi') && 
+                        !text.includes('Riwayat Diagnosa') && 
+                        !text.includes('Profil Anak')) {
+                        nav.style.display = 'none';
+                    }
+                }
+            });
+        }
+    });
+</script>
