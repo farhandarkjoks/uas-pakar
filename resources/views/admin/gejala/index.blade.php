@@ -22,7 +22,6 @@
         </button>
     </div>
 
-
     <!-- Tabel -->
     <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden transition-all duration-300 hover:shadow-md animate-fade-in">
         <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center">
@@ -34,6 +33,7 @@
             <table class="w-full text-left border-collapse">
                 <thead>
                     <tr class="bg-gradient-to-r from-gray-50 to-gray-100/50">
+                        <th class="px-6 py-3.5 text-xs font-bold text-gray-500 uppercase tracking-wider text-center">No</th> <!-- TAMBAH -->
                         <th class="px-6 py-3.5 text-xs font-bold text-gray-500 uppercase tracking-wider">Kode</th>
                         <th class="px-6 py-3.5 text-xs font-bold text-gray-500 uppercase tracking-wider">Nama Gejala</th>
                         <th class="px-6 py-3.5 text-xs font-bold text-gray-500 uppercase tracking-wider text-center">Aksi</th>
@@ -42,6 +42,7 @@
                 <tbody class="divide-y divide-gray-100">
                     @forelse($gejalas as $gejala)
                     <tr class="hover:bg-indigo-50/30 transition-all duration-200 group">
+                        <td class="px-6 py-4 text-center text-sm font-medium text-gray-600">{{ $loop->iteration }}</td> <!-- TAMBAH -->
                         <td class="px-6 py-4">
                             <span class="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-xs font-bold border border-indigo-200">
                                 {{ $gejala->kode_gejala }}
@@ -76,7 +77,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="3" class="px-6 py-16 text-center">
+                        <td colspan="4" class="px-6 py-16 text-center">
                             <div class="text-6xl mb-4">📭</div>
                             <p class="text-gray-500 font-medium">Belum ada data gejala</p>
                             <p class="text-gray-400 text-sm mt-1">Klik tombol <span class="font-semibold text-indigo-600">"Tambah Gejala"</span> untuk menambahkan</p>
@@ -89,7 +90,7 @@
     </div>
 </div>
 
-<!-- ===== MODAL TAMBAH GEJALA ===== -->
+<!-- ===== MODAL TAMBAH GEJALA (SAMA) ===== -->
 <div id="modal-gejala" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center">
     <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full mx-4 p-6 max-h-[90vh] overflow-y-auto transition-all scale-95 opacity-0 modal-enter">
         <div class="flex items-center justify-between border-b border-gray-200 pb-4 mb-4">
@@ -123,7 +124,7 @@
     </div>
 </div>
 
-<!-- ===== MODAL EDIT GEJALA ===== -->
+<!-- ===== MODAL EDIT GEJALA (SAMA) ===== -->
 <div id="modal-edit-gejala" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center">
     <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full mx-4 p-6 max-h-[90vh] overflow-y-auto transition-all scale-95 opacity-0 modal-enter">
         <div class="flex items-center justify-between border-b border-gray-200 pb-4 mb-4">
@@ -158,7 +159,7 @@
     </div>
 </div>
 
-<!-- ===== MODAL DELETE ===== -->
+<!-- ===== MODAL DELETE (SAMA) ===== -->
 <div id="modal-delete" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center">
     <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full mx-4 p-6 transition-all scale-95 opacity-0 modal-enter">
         <div class="text-center">
@@ -184,7 +185,7 @@
     </div>
 </div>
 
-<!-- ===== SCRIPT ===== -->
+<!-- ===== SCRIPT (SAMA) ===== -->
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <script>
@@ -202,7 +203,6 @@
         const deleteModal = document.getElementById('modal-delete');
         const cancelDelete = document.getElementById('cancel-delete');
 
-        // Fungsi untuk animasi modal masuk
         function showModal(el) {
             el.classList.remove('hidden');
             el.classList.add('flex');
@@ -230,34 +230,28 @@
             }
         }
 
-        // Buka modal tambah
         if (openModalBtn) {
             openModalBtn.addEventListener('click', () => showModal(modal));
         }
 
-        // Tutup modal tambah
         closeModalBtns.forEach(btn => {
             btn.addEventListener('click', () => hideModal(modal));
         });
 
-        // Tutup modal edit
         closeEditBtns.forEach(btn => {
             btn.addEventListener('click', () => hideModal(editModal));
         });
 
-        // Tutup modal delete
         if (cancelDelete) {
             cancelDelete.addEventListener('click', () => hideModal(deleteModal));
         }
 
-        // Klik di luar modal untuk tutup
         [modal, editModal, deleteModal].forEach(el => {
             el.addEventListener('click', function(e) {
                 if (e.target === this) hideModal(this);
             });
         });
 
-        // ===== NOTIFIKASI DARI SESSION =====
         @if(session('success'))
             Swal.fire({
                 icon: 'success',
@@ -292,7 +286,6 @@
             });
         @endif
 
-        // ===== OPEN EDIT MODAL (AJAX) =====
         window.openEditModal = function(id) {
             const editForm = document.getElementById('form-edit-gejala');
             editForm.action = `/admin/gejala/${id}`;
@@ -312,7 +305,6 @@
             });
         };
 
-        // ===== OPEN DELETE MODAL =====
         window.openDeleteModal = function(id, kode, nama) {
             document.getElementById('delete-form').action = `/admin/gejala/${id}`;
             document.getElementById('delete-kode').textContent = kode;

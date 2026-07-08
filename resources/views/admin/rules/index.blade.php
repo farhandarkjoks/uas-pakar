@@ -74,7 +74,6 @@
                 </thead>
                 <tbody class="divide-y divide-gray-100">
                     @php
-                        // Urutkan rule berdasarkan penyakit_id agar grup rapi
                         $sortedRules = $rules->sortBy('penyakit_id');
                         $lastPenyakitId = null;
                     @endphp
@@ -104,7 +103,12 @@
                             {{-- Kolom penyakit dikosongkan agar tidak berulang --}}
                             <td class="px-6 py-4 text-sm text-gray-500"></td>
                             <td class="px-6 py-4">
-                                <span class="text-sm text-gray-700">{{ $rule->gejala->nama_gejala ?? 'Tidak ada' }}</span>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sm text-gray-700">{{ $rule->gejala->nama_gejala ?? 'Tidak ada' }}</span>
+                                    <span class="text-xs text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full">
+                                        {{ $rule->gejala->kode_gejala ?? '' }}
+                                    </span>
+                                </div>
                             </td>
                             <td class="px-6 py-4 text-center">
                                 <span class="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-xs font-bold border border-indigo-200">

@@ -1,243 +1,246 @@
 <x-app-layout>
-    <div class="py-8 px-4 sm:px-6 lg:px-8">
-        <div class="w-full">
+    <!-- ====== CDN ====== -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <div class="py-8 px-4 sm:px-6 lg:px-8" style="background: linear-gradient(135deg, #f6f9fc 0%, #e9f2f9 100%);">
+        <div class="max-w-7xl mx-auto">
             
-            <!-- Hero Section - Hanya Sapaan & Tombol -->
-            <div class="relative overflow-hidden bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-700 rounded-2xl shadow-2xl p-6 sm:p-8 mb-6">
-                <!-- Background Decoration -->
-                <div class="absolute top-0 right-0 w-48 h-48 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 animate-pulse"></div>
-                <div class="absolute bottom-0 left-0 w-32 h-32 bg-teal-400/20 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 animate-pulse" style="animation-delay: 1s;"></div>
-                
-                <!-- Floating Particles -->
-                <div class="absolute inset-0 overflow-hidden pointer-events-none">
-                    <div class="absolute top-10 left-10 w-2 h-2 bg-white/30 rounded-full animate-float" style="animation-duration: 3s;"></div>
-                    <div class="absolute top-20 right-20 w-3 h-3 bg-white/20 rounded-full animate-float" style="animation-duration: 4s; animation-delay: 0.5s;"></div>
-                    <div class="absolute bottom-10 left-20 w-2 h-2 bg-white/25 rounded-full animate-float" style="animation-duration: 3.5s; animation-delay: 1s;"></div>
-                    <div class="absolute bottom-20 right-10 w-4 h-4 bg-white/15 rounded-full animate-float" style="animation-duration: 4.5s; animation-delay: 0.3s;"></div>
+            <!-- ====== HERO / GREETING ====== -->
+            <div class="relative overflow-hidden bg-gradient-to-r from-indigo-600 via-blue-600 to-teal-500 rounded-3xl shadow-2xl p-8 mb-10" data-aos="fade-down" data-aos-duration="800">
+                <div class="absolute inset-0 opacity-10">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-white rounded-full -translate-y-1/2 translate-x-1/2 animate-pulse"></div>
+                    <div class="absolute bottom-0 left-0 w-48 h-48 bg-teal-300 rounded-full translate-y-1/2 -translate-x-1/2 animate-pulse" style="animation-delay: 1s;"></div>
                 </div>
-                
-                <!-- Animasi Orang Bergerak -->
-                <div class="absolute right-8 top-1/2 -translate-y-1/2 hidden md:block">
-                    <div class="text-7xl animate-walking">🚶</div>
+                <!-- Karakter Bayi Animasi -->
+                <div class="absolute right-6 top-1/2 -translate-y-1/2 hidden lg:block">
+                    <div class="text-8xl animate-bounce-slow">
+                        <i class="fas fa-baby"></i>
+                    </div>
                 </div>
-                
-                <div class="relative flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                    <div class="flex-1">
-                        <div class="flex items-center gap-2 mb-1">
-                            <span class="text-3xl animate-wave">👋</span>
-                            <h1 class="text-2xl sm:text-3xl font-bold text-white">
+                <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-4xl animate-wave">👋</span>
+                            <h1 class="text-3xl font-bold text-white">
                                 Selamat Datang, {{ Auth::user()->name }}!
                             </h1>
                         </div>
-                        <p class="text-emerald-100 text-sm opacity-80">Mulai deteksi dini disleksia sekarang juga.</p>
+                        <p class="text-blue-100 mt-2 text-sm md:text-base max-w-xl">
+                            Deteksi dini disleksia secara mandiri dan dapatkan rekomendasi penanganan terbaik.
+                        </p>
                     </div>
-                    
-                    <div class="flex-shrink-0">
-                        <a href="{{ route('user.konsultasi.index') }}" 
-                           class="inline-flex items-center gap-2 bg-white text-emerald-700 px-6 py-2.5 rounded-xl font-bold hover:bg-emerald-50 transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 text-sm sm:text-base group">
-                            🚀 Mulai Konsultasi
-                            <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
-                            </svg>
-                        </a>
-                    </div>
+                    <a href="{{ route('user.konsultasi.index') }}" 
+                       class="inline-flex items-center gap-2 bg-white text-indigo-700 px-6 py-3 rounded-xl font-bold hover:bg-indigo-50 transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-1 group">
+                        <i class="fas fa-rocket mr-1 group-hover:animate-pulse"></i>
+                        Mulai Konsultasi
+                        <i class="fas fa-arrow-right transition-transform duration-300 group-hover:translate-x-1"></i>
+                    </a>
                 </div>
             </div>
 
-            <!-- Penjelasan Disleksia - Card Putih Terpisah -->
-            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-8 mb-8">
-                <div class="flex items-start gap-4">
-                    <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center text-2xl flex-shrink-0">
-                        📖
+            <!-- ====== STATISTIK CARD ====== -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10" data-aos="fade-up" data-aos-delay="100">
+                <div class="bg-white rounded-2xl shadow-md p-6 flex items-center gap-5 border-l-4 border-indigo-500 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group">
+                    <div class="w-14 h-14 bg-indigo-100 rounded-2xl flex items-center justify-center text-indigo-600 text-3xl group-hover:scale-110 transition-transform">
+                        <i class="fas fa-notes-medical"></i>
                     </div>
                     <div>
-                        <h2 class="text-lg font-bold text-gray-800 mb-2">Apa Itu Disleksia?</h2>
-                        <p class="text-gray-600 leading-relaxed text-sm sm:text-base">
-                            <span class="font-semibold text-emerald-700">Disleksia</span> adalah gangguan belajar yang mempengaruhi kemampuan membaca, menulis, dan mengeja. 
-                            Ini bukan masalah kecerdasan, melainkan perbedaan cara otak memproses informasi. 
-                            Sistem ini hadir untuk membantu Anda melakukan <span class="font-semibold text-emerald-700">deteksi dini</span> secara mandiri agar langkah penanganan dapat diambil lebih cepat dan tepat.
+                        <p class="text-sm text-gray-400 font-medium uppercase tracking-wider">Total Konsultasi</p>
+                        <p class="text-3xl font-extrabold text-gray-800">{{ $totalKonsultasi }}</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-md p-6 flex items-center gap-5 border-l-4 border-emerald-500 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group">
+                    <div class="w-14 h-14 bg-emerald-100 rounded-2xl flex items-center justify-center text-emerald-600 text-3xl group-hover:scale-110 transition-transform">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-400 font-medium uppercase tracking-wider">Total Anak</p>
+                        <p class="text-3xl font-extrabold text-gray-800">{{ $totalAnak }}</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-md p-6 flex items-center gap-5 border-l-4 border-amber-500 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group">
+                    <div class="w-14 h-14 bg-amber-100 rounded-2xl flex items-center justify-center text-amber-600 text-3xl group-hover:scale-110 transition-transform">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-400 font-medium uppercase tracking-wider">Skor Terakhir</p>
+                        <p class="text-3xl font-extrabold text-gray-800">
+                            @if(isset($riwayatTerakhir) && $riwayatTerakhir)
+                                {{ number_format((float)($riwayatTerakhir->hasil_bayes ?? 0), 0) }}%
+                            @else
+                                -
+                            @endif
                         </p>
                     </div>
                 </div>
             </div>
 
-            <!-- Statistik Ringkas - Hanya 2 Card -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 flex items-center gap-4 hover:shadow-md transition-all duration-300 hover:-translate-y-1 group">
-                    <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center text-emerald-600 text-2xl group-hover:scale-110 transition-transform duration-300">
-                        📋
+            <!-- ====== RIWAYAT TERAKHIR ====== -->
+            <div class="bg-white rounded-3xl shadow-lg overflow-hidden mb-10 border border-gray-100" data-aos="fade-up" data-aos-delay="200">
+                <div class="px-6 py-5 border-b border-gray-100 flex flex-wrap items-center justify-between gap-3 bg-gray-50/50">
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-history text-2xl text-indigo-500"></i>
+                        <h2 class="text-xl font-bold text-gray-800">Riwayat Diagnosa Terakhir</h2>
                     </div>
-                    <div>
-                        <p class="text-xs text-gray-400 font-semibold uppercase tracking-wider">Total Konsultasi</p>
-                        <p class="text-2xl font-bold text-gray-800">{{ $totalKonsultasi ?? 0 }}</p>
-                    </div>
-                </div>
-                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 flex items-center gap-4 hover:shadow-md transition-all duration-300 hover:-translate-y-1 group">
-                    <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center text-emerald-600 text-2xl group-hover:scale-110 transition-transform duration-300">
-                        👶
-                    </div>
-                    <div>
-                        <p class="text-xs text-gray-400 font-semibold uppercase tracking-wider">Total Anak</p>
-                        <p class="text-2xl font-bold text-gray-800">{{ $totalAnak ?? 0 }}</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Riwayat Diagnosis Terakhir -->
-            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden mb-8">
-                <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center">
-                    <h2 class="text-lg font-bold text-gray-800 flex items-center gap-2">
-                        <span class="text-2xl"></span>
-                        Riwayat Diagnosis Terakhir
-                    </h2>
-                    <a href="{{ route('user.konsultasi.index') }}" class="text-sm text-emerald-600 hover:text-emerald-800 font-medium hover:underline">
-                        Lihat Semua →
+                    <a href="{{ route('user.konsultasi.index') }}" class="text-sm text-indigo-600 hover:text-indigo-800 font-medium hover:underline flex items-center gap-1">
+                        Lihat Semua <i class="fas fa-arrow-right text-xs"></i>
                     </a>
                 </div>
-                
+
                 <div class="p-6">
                     @if(isset($riwayatTerakhir) && $riwayatTerakhir)
-                        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 bg-gradient-to-r from-emerald-50 to-emerald-100/30 rounded-xl border border-emerald-100">
+                        <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 p-5 bg-gradient-to-r from-indigo-50 to-blue-50 rounded-2xl border border-indigo-100">
                             <div class="flex items-center gap-4">
-                                <div class="w-12 h-12 rounded-full bg-emerald-200 flex items-center justify-center text-emerald-700 font-bold text-lg">
-                                    {{ Str::upper(Str::substr($riwayatTerakhir->anak->nama ?? '?', 0, 1)) }}
+                                <div class="w-16 h-16 rounded-full bg-indigo-200 flex items-center justify-center text-indigo-700 font-bold text-2xl shadow-inner">
+                                    {{ Str::upper(Str::substr($riwayatTerakhir->anak->nama_anak ?? '?', 0, 1)) }}
                                 </div>
                                 <div>
-                                    <p class="font-semibold text-gray-900">{{ $riwayatTerakhir->anak->nama ?? 'Nama tidak ditemukan' }}</p>
-                                    <p class="text-sm text-gray-500">{{ $riwayatTerakhir->created_at->format('d M Y, H:i') }}</p>
+                                    <p class="font-semibold text-gray-800 text-lg">{{ $riwayatTerakhir->anak->nama_anak ?? 'Nama tidak ditemukan' }}</p>
+                                    <p class="text-sm text-gray-500">
+                                        <i class="far fa-calendar-alt mr-1"></i> {{ $riwayatTerakhir->created_at->format('d M Y, H:i') }}
+                                    </p>
                                 </div>
                             </div>
-                            <div class="mt-3 sm:mt-0 flex items-center gap-3">
-                                <span class="px-4 py-2 rounded-full font-bold text-sm
+                            <div class="flex items-center gap-3 flex-wrap">
+                                <span class="px-4 py-2 rounded-full font-bold text-sm shadow-sm
                                     @php
                                         $hasil = $riwayatTerakhir->hasil_bayes ?? 0;
-                                        if ($hasil >= 75) {
-                                            echo 'bg-red-100 text-red-700';
-                                        } elseif ($hasil >= 40) {
-                                            echo 'bg-amber-100 text-amber-700';
-                                        } else {
-                                            echo 'bg-green-100 text-green-700';
-                                        }
+                                        if ($hasil >= 75) echo 'bg-red-100 text-red-700 border border-red-200';
+                                        elseif ($hasil >= 40) echo 'bg-amber-100 text-amber-700 border border-amber-200';
+                                        else echo 'bg-green-100 text-green-700 border border-green-200';
                                     @endphp">
+                                    <i class="fas fa-circle text-[8px] mr-1.5 align-middle"></i>
                                     {{ $riwayatTerakhir->kesimpulan ?? 'Tidak ada data' }}
                                     ({{ number_format((float)($riwayatTerakhir->hasil_bayes ?? 0), 0) }}%)
                                 </span>
                                 <a href="{{ route('user.konsultasi.show', $riwayatTerakhir->id) }}" 
-                                   class="text-emerald-600 hover:text-emerald-800 font-medium text-sm hover:underline">
-                                    Detail →
+                                   class="inline-flex items-center gap-1.5 px-4 py-2 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition text-sm font-medium shadow hover:shadow-md">
+                                    Detail <i class="fas fa-arrow-right text-xs"></i>
                                 </a>
                             </div>
                         </div>
                     @else
-                        <div class="text-center py-8">
-                            <div class="text-6xl mb-4 animate-bounce">📭</div>
-                            <p class="text-gray-500 font-medium">Belum ada riwayat diagnosis</p>
+                        <div class="text-center py-12">
+                            <div class="text-7xl mb-4 animate-bounce">
+                                <i class="fas fa-inbox text-gray-300"></i>
+                            </div>
+                            <p class="text-gray-500 font-medium text-lg">Belum ada riwayat diagnosa</p>
                             <p class="text-gray-400 text-sm mt-1">Mulai konsultasi pertama Anda sekarang!</p>
                             <a href="{{ route('user.konsultasi.index') }}" 
-                               class="inline-block mt-4 text-emerald-600 hover:text-emerald-800 font-medium hover:underline">
-                                Mulai Konsultasi →
+                               class="inline-flex items-center gap-2 mt-4 text-indigo-600 hover:text-indigo-800 font-medium hover:underline">
+                                Mulai Konsultasi <i class="fas fa-arrow-right"></i>
                             </a>
                         </div>
                     @endif
                 </div>
             </div>
 
-            <!-- Informasi Disleksia Lengkap -->
-            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
-                <div class="flex items-center gap-3 mb-6">
-                    <span class="text-3xl"></span>
-                    <h2 class="text-2xl font-bold text-gray-800">Informasi Lengkap Disleksia</h2>
-                </div>
-
-                <!-- Gejala -->
-                <div class="mb-8">
-                    <h3 class="text-lg font-bold text-gray-800 mb-3">Gejala Umum Disleksia</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        <div class="flex items-start gap-2 text-gray-600 p-3 bg-gray-50 rounded-xl hover:bg-emerald-50 transition">
-                            <span class="text-emerald-500 mt-1">•</span>
-                            Kesulitan mengenali huruf dan kata
+            <!-- ====== INFORMASI DISLEKSIA (RINGKAS) ====== -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10" data-aos="fade-up" data-aos-delay="300">
+                <!-- Apa itu Disleksia -->
+                <div class="bg-white rounded-3xl shadow-lg p-6 border border-gray-100 hover:shadow-xl transition-shadow duration-300">
+                    <div class="flex items-start gap-4">
+                        <div class="w-14 h-14 bg-indigo-100 rounded-2xl flex items-center justify-center text-3xl text-indigo-600 flex-shrink-0">
+                            <i class="fas fa-book-open"></i>
                         </div>
-                        <div class="flex items-start gap-2 text-gray-600 p-3 bg-gray-50 rounded-xl hover:bg-emerald-50 transition">
-                            <span class="text-emerald-500 mt-1">•</span>
-                            Membaca terbalik (b/d, p/q)
-                        </div>
-                        <div class="flex items-start gap-2 text-gray-600 p-3 bg-gray-50 rounded-xl hover:bg-emerald-50 transition">
-                            <span class="text-emerald-500 mt-1">•</span>
-                            Kesulitan mengeja kata
-                        </div>
-                        <div class="flex items-start gap-2 text-gray-600 p-3 bg-gray-50 rounded-xl hover:bg-emerald-50 transition">
-                            <span class="text-emerald-500 mt-1">•</span>
-                            Lambat dalam membaca
-                        </div>
-                        <div class="flex items-start gap-2 text-gray-600 p-3 bg-gray-50 rounded-xl hover:bg-emerald-50 transition">
-                            <span class="text-emerald-500 mt-1">•</span>
-                            Kesulitan memahami bacaan
-                        </div>
-                        <div class="flex items-start gap-2 text-gray-600 p-3 bg-gray-50 rounded-xl hover:bg-emerald-50 transition">
-                            <span class="text-emerald-500 mt-1">•</span>
-                            Sulit membedakan kanan-kiri
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800 mb-2">Apa Itu Disleksia?</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">
+                                Disleksia adalah gangguan belajar yang memengaruhi kemampuan membaca, menulis, dan mengeja. 
+                                Bukan masalah kecerdasan, melainkan perbedaan cara otak memproses informasi. 
+                                Deteksi dini membantu penanganan lebih cepat dan tepat.
+                            </p>
                         </div>
                     </div>
                 </div>
 
+                <!-- Gejala Utama -->
+                <div class="bg-white rounded-3xl shadow-lg p-6 border border-gray-100 hover:shadow-xl transition-shadow duration-300">
+                    <div class="flex items-start gap-4">
+                        <div class="w-14 h-14 bg-amber-100 rounded-2xl flex items-center justify-center text-3xl text-amber-600 flex-shrink-0">
+                            <i class="fas fa-list-ul"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800 mb-2">Gejala Umum</h3>
+                            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-sm text-gray-600">
+                                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-indigo-400 rounded-full"></span> Kesulitan mengenali huruf</li>
+                                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-indigo-400 rounded-full"></span> Membaca terbalik (b/d)</li>
+                                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-indigo-400 rounded-full"></span> Kesulitan mengeja</li>
+                                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-indigo-400 rounded-full"></span> Lambat membaca</li>
+                                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-indigo-400 rounded-full"></span> Sulit memahami bacaan</li>
+                                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-indigo-400 rounded-full"></span> Sulit bedakan kanan-kiri</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ====== TINGKATAN & PENANGANAN ====== -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6" data-aos="fade-up" data-aos-delay="400">
                 <!-- Tingkatan -->
-                <div class="mb-8">
-                    <h3 class="text-lg font-bold text-gray-800 mb-3">Tingkatan Disleksia</h3>
+                <div class="bg-white rounded-3xl shadow-lg p-6 border border-gray-100 lg:col-span-1 hover:shadow-xl transition">
+                    <h4 class="font-bold text-gray-800 mb-4 flex items-center gap-2">
+                        <i class="fas fa-layer-group text-indigo-500"></i> Tingkatan Disleksia
+                    </h4>
                     <div class="space-y-3">
-                        <div class="p-4 bg-green-50 border border-green-200 rounded-xl hover:shadow-md transition">
+                        <div class="p-3 bg-green-50 rounded-xl border border-green-100">
                             <span class="font-bold text-green-700">Ringan</span>
-                            <p class="text-sm text-gray-600 mt-1">Kesulitan membaca dan mengeja yang masih bisa diatasi dengan bantuan dan latihan rutin.</p>
+                            <p class="text-xs text-gray-600 mt-1">Diatasi dengan latihan rutin dan bimbingan.</p>
                         </div>
-                        <div class="p-4 bg-amber-50 border border-amber-200 rounded-xl hover:shadow-md transition">
+                        <div class="p-3 bg-amber-50 rounded-xl border border-amber-100">
                             <span class="font-bold text-amber-700">Sedang</span>
-                            <p class="text-sm text-gray-600 mt-1">Membutuhkan intervensi khusus dan pendampingan lebih intensif dari ahli.</p>
+                            <p class="text-xs text-gray-600 mt-1">Butuh intervensi khusus dan pendampingan.</p>
                         </div>
-                        <div class="p-4 bg-red-50 border border-red-200 rounded-xl hover:shadow-md transition">
+                        <div class="p-3 bg-red-50 rounded-xl border border-red-100">
                             <span class="font-bold text-red-700">Berat</span>
-                            <p class="text-sm text-gray-600 mt-1">Membutuhkan penanganan profesional dan pendampingan jangka panjang dari psikolog dan terapis.</p>
+                            <p class="text-xs text-gray-600 mt-1">Penanganan profesional jangka panjang.</p>
                         </div>
                     </div>
                 </div>
 
                 <!-- Penanganan -->
-                <div class="mb-8">
-                    <h3 class="text-lg font-bold text-gray-800 mb-3">Cara Penanganan</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        <div class="flex items-start gap-2 text-gray-600 p-3 bg-gray-50 rounded-xl hover:bg-emerald-50 transition">
-                            <span class="text-emerald-500 mt-1">✓</span>
-                            <span>Konsultasi dengan psikolog anak</span>
+                <div class="bg-white rounded-3xl shadow-lg p-6 border border-gray-100 lg:col-span-2 hover:shadow-xl transition">
+                    <h4 class="font-bold text-gray-800 mb-4 flex items-center gap-2">
+                        <i class="fas fa-hand-holding-heart text-rose-500"></i> Cara Penanganan
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="flex items-start gap-2 text-sm text-gray-600 bg-gray-50 p-3 rounded-xl">
+                            <i class="fas fa-check-circle text-emerald-500 mt-0.5"></i> Konsultasi psikolog anak
                         </div>
-                        <div class="flex items-start gap-2 text-gray-600 p-3 bg-gray-50 rounded-xl hover:bg-emerald-50 transition">
-                            <span class="text-emerald-500 mt-1">✓</span>
-                            <span>Terapi membaca dan menulis rutin</span>
+                        <div class="flex items-start gap-2 text-sm text-gray-600 bg-gray-50 p-3 rounded-xl">
+                            <i class="fas fa-check-circle text-emerald-500 mt-0.5"></i> Terapi membaca & menulis
                         </div>
-                        <div class="flex items-start gap-2 text-gray-600 p-3 bg-gray-50 rounded-xl hover:bg-emerald-50 transition">
-                            <span class="text-emerald-500 mt-1">✓</span>
-                            <span>Metode pembelajaran multisensori</span>
+                        <div class="flex items-start gap-2 text-sm text-gray-600 bg-gray-50 p-3 rounded-xl">
+                            <i class="fas fa-check-circle text-emerald-500 mt-0.5"></i> Metode multisensori
                         </div>
-                        <div class="flex items-start gap-2 text-gray-600 p-3 bg-gray-50 rounded-xl hover:bg-emerald-50 transition">
-                            <span class="text-emerald-500 mt-1">✓</span>
-                            <span>Dukungan emosional dan motivasi</span>
+                        <div class="flex items-start gap-2 text-sm text-gray-600 bg-gray-50 p-3 rounded-xl">
+                            <i class="fas fa-check-circle text-emerald-500 mt-0.5"></i> Dukungan emosional & motivasi
                         </div>
                     </div>
                 </div>
+            </div>
 
-                <!-- FAQ -->
-                <div>
-                    <h3 class="text-lg font-bold text-gray-800 mb-3">FAQ</h3>
-                    <div class="space-y-3">
-                        <div class="p-4 bg-gray-50 rounded-xl hover:bg-emerald-50 transition">
-                            <p class="font-semibold text-gray-800">Q: Apakah disleksia bisa disembuhkan?</p>
-                            <p class="text-sm text-gray-600 mt-1">A: Disleksia tidak bisa disembuhkan, tetapi dengan intervensi dini dan penanganan yang tepat, anak dapat mengembangkan strategi untuk mengatasi kesulitannya.</p>
-                        </div>
-                        <div class="p-4 bg-gray-50 rounded-xl hover:bg-emerald-50 transition">
-                            <p class="font-semibold text-gray-800">Q: Apakah anak dengan disleksia bodoh?</p>
-                            <p class="text-sm text-gray-600 mt-1">A: Tidak! Disleksia tidak berhubungan dengan kecerdasan. Banyak tokoh sukses memiliki disleksia.</p>
-                        </div>
-                        <div class="p-4 bg-gray-50 rounded-xl hover:bg-emerald-50 transition">
-                            <p class="font-semibold text-gray-800">Q: Kapan sebaiknya melakukan deteksi dini?</p>
-                            <p class="text-sm text-gray-600 mt-1">A: Deteksi dini sebaiknya dilakukan sejak anak mulai belajar membaca, sekitar usia 5-7 tahun.</p>
-                        </div>
+            <!-- ====== FAQ (opsional, bisa diperpendek) ====== -->
+            <div class="mt-10 bg-white rounded-3xl shadow-lg p-6 border border-gray-100" data-aos="fade-up" data-aos-delay="500">
+                <h4 class="font-bold text-gray-800 mb-4 flex items-center gap-2">
+                    <i class="fas fa-question-circle text-indigo-500"></i> Pertanyaan Umum (FAQ)
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 bg-gray-50 rounded-xl">
+                        <p class="font-semibold text-gray-800 text-sm">Apakah disleksia bisa disembuhkan?</p>
+                        <p class="text-xs text-gray-500 mt-1">Tidak bisa disembuhkan, tapi dengan intervensi dini anak dapat mengembangkan strategi mengatasi kesulitan.</p>
+                    </div>
+                    <div class="p-4 bg-gray-50 rounded-xl">
+                        <p class="font-semibold text-gray-800 text-sm">Apakah anak dengan disleksia bodoh?</p>
+                        <p class="text-xs text-gray-500 mt-1">Tidak! Disleksia tidak berhubungan dengan kecerdasan. Banyak tokoh sukses mengalaminya.</p>
+                    </div>
+                    <div class="p-4 bg-gray-50 rounded-xl md:col-span-2">
+                        <p class="font-semibold text-gray-800 text-sm">Kapan sebaiknya melakukan deteksi dini?</p>
+                        <p class="text-xs text-gray-500 mt-1">Sebaiknya sejak anak mulai belajar membaca, sekitar usia 5–7 tahun.</p>
                     </div>
                 </div>
             </div>
@@ -245,34 +248,49 @@
         </div>
     </div>
 
-    <!-- Style untuk Animasi -->
+    <!-- ====== SCRIPTS ====== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                once: true,
+                easing: 'ease-in-out'
+            });
+        });
+    </script>
+
+    <!-- ====== STYLE TAMBAHAN ====== -->
     <style>
+        /* Animasi gerak karakter */
         @keyframes wave {
             0%, 100% { transform: rotate(0deg); }
-            25% { transform: rotate(15deg); }
-            75% { transform: rotate(-15deg); }
+            25% { transform: rotate(12deg); }
+            75% { transform: rotate(-12deg); }
         }
         .animate-wave {
-            animation: wave 2s ease-in-out infinite;
+            animation: wave 1.8s ease-in-out infinite;
+            display: inline-block;
         }
-        
-        @keyframes float {
-            0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
-            50% { transform: translateY(-20px) scale(1.5); opacity: 0.8; }
+
+        @keyframes bounce-slow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-18px); }
         }
-        .animate-float {
-            animation: float 3s ease-in-out infinite;
+        .animate-bounce-slow {
+            animation: bounce-slow 2.4s ease-in-out infinite;
         }
-        
-        @keyframes walking {
-            0% { transform: translateX(0) scaleX(1); }
-            25% { transform: translateX(10px) scaleX(1); }
-            50% { transform: translateX(0) scaleX(-1); }
-            75% { transform: translateX(-10px) scaleX(-1); }
-            100% { transform: translateX(0) scaleX(1); }
+
+        /* Efek halus pada card */
+        .bg-white {
+            transition: all 0.3s ease;
         }
-        .animate-walking {
-            animation: walking 3s ease-in-out infinite;
+        .bg-white:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Tambahan untuk responsif */
+        @media (max-width: 640px) {
+            .text-8xl { font-size: 4rem; }
         }
     </style>
 </x-app-layout>

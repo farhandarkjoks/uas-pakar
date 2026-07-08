@@ -21,9 +21,9 @@
    class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 hover:bg-indigo-50 hover:text-indigo-700 {{ request()->routeIs('user.konsultasi.index') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-600' }}">
     Konsultasi
 </a>
-                <a href="{{ route('user.konsultasi.index') }}" 
-                   class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 hover:bg-indigo-50 hover:text-indigo-700 {{ request()->routeIs('user.konsultasi.index') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-600' }}">
-                    Riwayat Diagnosa
+                <a href="{{ route('user.riwayat.index') }}" 
+                   class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 hover:bg-indigo-50 hover:text-indigo-700 {{ request()->routeIs('user.riwayat.index') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-600' }}">
+                    Riwayat Deteksi
                 </a>
                 <a href="{{ route('user.anak.index') }}" 
                    class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 hover:bg-indigo-50 hover:text-indigo-700 {{ request()->routeIs('user.anak.*') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-600' }}">

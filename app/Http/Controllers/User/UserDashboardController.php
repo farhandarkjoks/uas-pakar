@@ -4,6 +4,7 @@ namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
 use App\Models\Konsultasi;
+use App\Models\Anak;
 use Illuminate\Support\Facades\Auth;
 
 class UserDashboardController extends Controller
@@ -12,18 +13,26 @@ class UserDashboardController extends Controller
     {
         $userId = Auth::id();
 
-        // Mengambil riwayat terakhir dengan relasi 'anak'
-        // Menggunakan 'first()' adalah pilihan yang tepat untuk satu data
+        // Total konsultasi
+        $totalKonsultasi = Konsultasi::whereHas('anak', function($q) use ($userId) {
+            $q->where('user_id', $userId);
+        })->count();
+
+        // Total anak
+        $totalAnak = Anak::where('user_id', $userId)->count();
+
+        // Riwayat terakhir
         $riwayatTerakhir = Konsultasi::with('anak')
-            ->whereHas('anak', function($query) use ($userId) {
-                $query->where('user_id', $userId);
+            ->whereHas('anak', function($q) use ($userId) {
+                $q->where('user_id', $userId);
             })
             ->latest()
             ->first();
-        
-        // Controller ini sudah siap mengirim data ke view 'user.dashboard'
-        // Jika tidak ada data, $riwayatTerakhir akan bernilai null, 
-        // yang sudah ditangani oleh @if($riwayatTerakhir) di file Blade Anda.
-        return view('user.dashboard', compact('riwayatTerakhir'));
+
+        return view('user.dashboard', compact(
+            'totalKonsultasi',
+            'totalAnak',
+            'riwayatTerakhir'
+        ));
     }
 }

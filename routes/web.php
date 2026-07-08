@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\RuleController;
 use App\Http\Controllers\User\UserDashboardController;
 use App\Http\Controllers\User\KonsultasiController;
 use App\Http\Controllers\User\AnakController;
+use App\Http\Controllers\User\RiwayatController; 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 
@@ -50,39 +51,39 @@ Route::middleware(['auth', 'verified'])->prefix('user')->name('user.')->group(fu
     Route::get('/dashboard', [UserDashboardController::class, 'index'])->name('dashboard');
     Route::get('/konsultasi/gejala/list', [KonsultasiController::class, 'getGejala'])->name('konsultasi.gejala.list');
     
-    // Perbaikan: Rute manual menggantikan resource agar tidak memanggil method create()
+    // Fitur Konsultasi Utama
     Route::get('/konsultasi', [KonsultasiController::class, 'index'])->name('konsultasi.index');
     Route::post('/konsultasi', [KonsultasiController::class, 'store'])->name('konsultasi.store');
+    
+    // Hasil & Detail Perhitungan Bayes
+    Route::get('/konsultasi/hasil/{id}', [KonsultasiController::class, 'hasil'])->name('konsultasi.hasil');
+    Route::get('/konsultasi/detail-perhitungan/{id}', [KonsultasiController::class, 'detailPerhitungan'])->name('konsultasi.detail_perhitungan');
+    Route::get('/konsultasi/download-pdf/{id}', [KonsultasiController::class, 'downloadPdf'])->name('konsultasi.pdf');
+    
     Route::get('/konsultasi/{id}', [KonsultasiController::class, 'show'])->name('konsultasi.show');
     Route::delete('/konsultasi/{id}', [KonsultasiController::class, 'destroy'])->name('konsultasi.destroy');
     
+    // Managemen Anak
     Route::resource('anak', AnakController::class);
+
+    // Rute Riwayat User
+    Route::get('/riwayat', [RiwayatController::class, 'index'])->name('riwayat.index');
+    Route::get('/riwayat/{id}', [RiwayatController::class, 'show'])->name('riwayat.show');
+    Route::get('/riwayat/{id}/pdf', [RiwayatController::class, 'downloadPDF'])->name('riwayat.pdf');
 });
 
 // 4. RUTE KHUSUS ADMIN
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
-    
-    // Dashboard Admin
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
-    
-    // CRUD Gejala
     Route::resource('gejala', GejalaController::class);
-
-    // CRUD Penyakit
     Route::resource('penyakit', PenyakitController::class);
-
-    // CRUD Rule Base
     Route::resource('rules', RuleController::class);
-
-    // CRUD Manajemen User
     Route::resource('users', UserController::class)->except(['create', 'show']);
 
-    // Riwayat Konsultasi Admin
     Route::get('/riwayat', [RiwayatKonsultasiController::class, 'index'])->name('riwayat.index');
     Route::get('/riwayat/{id}', [RiwayatKonsultasiController::class, 'show'])->name('riwayat.show');
     Route::delete('/riwayat/{id}', [RiwayatKonsultasiController::class, 'destroy'])->name('riwayat.destroy');
 
-    // Data Master (Dokter & Pasien)
     Route::prefix('data')->name('data.')->group(function () {
         Route::resource('dokter', DokterController::class);
         Route::resource('pasien', PasienController::class);

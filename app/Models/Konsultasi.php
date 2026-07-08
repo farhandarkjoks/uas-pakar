@@ -12,6 +12,7 @@ class Konsultasi extends Model
     protected $fillable = [
         'user_id',
         'anak_id',
+        'penyakit_id',
         'hasil_bayes',
         'kesimpulan',
         'keterangan',
@@ -20,11 +21,10 @@ class Konsultasi extends Model
 
     /**
      * Relasi ke User (Orang Tua).
-     * Menambahkan 'user_id' dan 'id' memastikan Laravel tahu kolom mana yang dihubungkan.
      */
     public function user()
     {
-        return $this->belongsTo(User::class, 'user_id', 'id');
+        return $this->belongsTo(User::class);
     }
 
     /**
@@ -32,14 +32,24 @@ class Konsultasi extends Model
      */
     public function anak()
     {
-        return $this->belongsTo(Anak::class, 'anak_id', 'id');
+        return $this->belongsTo(Anak::class);
     }
 
     /**
      * Relasi ke KonsultasiDetail.
+     * Cukup gunakan satu nama fungsi saja agar konsisten.
+     * Saya sarankan gunakan 'details' agar lebih singkat.
      */
     public function details()
     {
-        return $this->hasMany(KonsultasiDetail::class, 'konsultasi_id', 'id');
+        return $this->hasMany(KonsultasiDetail::class, 'konsultasi_id');
+    }
+
+    /**
+     * Relasi ke Penyakit.
+     */
+    public function penyakit()
+    {
+        return $this->belongsTo(Penyakit::class, 'penyakit_id');
     }
 }

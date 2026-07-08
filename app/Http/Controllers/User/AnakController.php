@@ -16,7 +16,7 @@ class AnakController extends Controller
     {
         $anaks = Anak::where('user_id', Auth::id())
             ->orderBy('created_at', 'desc')
-            ->get();
+            ->paginate(10);
             
         return view('user.anak.index', compact('anaks'));
     }
@@ -56,6 +56,17 @@ class AnakController extends Controller
     }
 
     /**
+     * Show the form for editing the specified anak.
+     */
+    public function edit($id)
+    {
+        $anak = Anak::where('user_id', Auth::id())
+            ->findOrFail($id);
+
+        return view('user.anak.edit', compact('anak'));
+    }
+
+    /**
      * Update the specified anak in storage.
      */
     public function update(Request $request, $id)
@@ -87,8 +98,8 @@ class AnakController extends Controller
         $anak = Anak::where('user_id', Auth::id())
             ->findOrFail($id);
             
-        // Cek relasi jika ada (pastikan method konsultasis() ada di model Anak)
-        if (method_exists($anak, 'konsultasis') && $anak->konsultasis()->count() > 0) {
+        // Cek apakah anak memiliki relasi konsultasi (jika ada)
+        if ($anak->konsultasis()->exists()) {
             return redirect()->route('user.anak.index')
                 ->with('error', 'Data anak tidak dapat dihapus karena sudah memiliki riwayat konsultasi.');
         }

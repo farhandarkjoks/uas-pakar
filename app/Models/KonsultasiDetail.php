@@ -11,12 +11,11 @@ class KonsultasiDetail extends Model
 
     /**
      * Nama tabel di database.
-     * Pastikan tabel di database Anda memang bernama 'detail_konsultasis'.
      */
     protected $table = 'detail_konsultasis';
 
     /**
-     * Properti yang dapat diisi secara massal (mass assignment).
+     * Properti yang dapat diisi secara massal.
      */
     protected $fillable = [
         'konsultasi_id',
