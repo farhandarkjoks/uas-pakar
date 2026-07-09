@@ -9,20 +9,20 @@
         body {
             font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif;
             color: #1a1a1a;
-            font-size: 11px;
-            line-height: 1.5;
-            padding: 20px 25px;
+            font-size: 10px;
+            line-height: 1.4;
+            padding: 15px 20px;
             background: #ffffff;
         }
         /* === HEADER === */
         .header {
             text-align: center;
             border-bottom: 2px solid #000000;
-            padding-bottom: 12px;
-            margin-bottom: 20px;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
         }
         .header h1 {
-            font-size: 18px;
+            font-size: 16px;
             font-weight: 700;
             text-transform: uppercase;
             color: #000000;
@@ -30,88 +30,100 @@
             margin: 0;
         }
         .header .sub {
-            font-size: 12px;
+            font-size: 11px;
             color: #444444;
             margin-top: 2px;
         }
         .header .date {
-            font-size: 10px;
+            font-size: 9px;
             color: #777777;
             margin-top: 2px;
         }
         /* === INFO ANAK === */
         .info-grid {
             width: 100%;
-            margin-bottom: 18px;
+            margin-bottom: 15px;
+            font-size: 10px;
         }
         .info-grid td {
-            padding: 3px 0;
+            padding: 2px 0;
             border-bottom: 1px solid #eeeeee;
         }
         .info-grid .label {
             font-weight: 600;
             color: #000000;
-            width: 18%;
+            width: 15%;
         }
         .info-grid .value {
             color: #1a1a1a;
         }
         /* === SECTION TITLE === */
         .section-title {
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 700;
             color: #000000;
             border-bottom: 1px solid #cccccc;
-            padding-bottom: 4px;
-            margin-top: 18px;
-            margin-bottom: 10px;
+            padding-bottom: 3px;
+            margin-top: 14px;
+            margin-bottom: 8px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
+        }
+        .sub-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-top: 10px;
+            margin-bottom: 5px;
+            padding-left: 2px;
         }
         /* === TABEL === */
         .data-table {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 12px;
-            font-size: 10px;
+            margin-bottom: 8px;
+            font-size: 9px;
         }
         .data-table th {
             background-color: #f0f0f0;
             color: #000000;
-            padding: 5px 6px;
+            padding: 4px 5px;
             border: 1px solid #aaaaaa;
             text-align: center;
             font-weight: 700;
             text-transform: uppercase;
+            font-size: 8px;
         }
         .data-table td {
-            padding: 4px 6px;
+            padding: 3px 5px;
             border: 1px solid #cccccc;
             color: #1a1a1a;
+            font-size: 9px;
         }
         .data-table .text-center { text-align: center; }
         .data-table .text-right { text-align: right; }
-        .data-table .font-mono { font-family: 'Courier New', monospace; }
+        .data-table .font-mono { font-family: 'Courier New', monospace; font-size: 9px; }
         .data-table .bg-highlight { background-color: #f5f5f5; font-weight: 600; }
         .data-table .bg-winner { background-color: #e0e0e0; font-weight: 700; }
         /* === RUMUS BOX === */
         .rumus-box {
             background-color: #f7f7f7;
             border-left: 3px solid #000000;
-            padding: 8px 12px;
-            margin: 6px 0 12px 0;
+            padding: 6px 10px;
+            margin: 4px 0 10px 0;
             font-family: 'Courier New', monospace;
-            font-size: 10px;
+            font-size: 9px;
             color: #222222;
         }
         /* === KESIMPULAN === */
         .kesimpulan-box {
             background-color: #f7f7f7;
             border: 1px solid #aaaaaa;
-            padding: 10px 14px;
-            margin-top: 10px;
+            padding: 8px 12px;
+            margin-top: 8px;
             border-radius: 4px;
             color: #1a1a1a;
+            font-size: 10px;
         }
         .kesimpulan-box strong {
             color: #000000;
@@ -123,24 +135,48 @@
             left: 0;
             right: 0;
             text-align: center;
-            font-size: 9px;
+            font-size: 8px;
             color: #888888;
-            padding: 8px 0;
+            padding: 6px 0;
             border-top: 1px solid #cccccc;
             background: #ffffff;
         }
         .page-break { page-break-before: always; }
-        /* === TAMBAHAN UNTUK SPACING === */
-        .mt-10 { margin-top: 10px; }
-        .mb-10 { margin-bottom: 10px; }
+        .mt-5 { margin-top: 5px; }
+        .mb-5 { margin-bottom: 5px; }
+        .badge-winner {
+            background-color: #000000;
+            color: #ffffff;
+            padding: 1px 6px;
+            border-radius: 3px;
+            font-size: 8px;
+            font-weight: 700;
+        }
+        .kode-gejala {
+            background-color: #e8e8e8;
+            padding: 1px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            font-size: 9px;
+        }
+        /* === TABEL PERHITUNGAN EVIDENCE === */
+        .evidence-table td {
+            padding: 2px 4px;
+        }
+        .evidence-table .col-gejala { width: 15%; }
+        .evidence-table .col-bobot { width: 12%; }
+        .evidence-table .col-ph { width: 18%; }
+        .evidence-table .col-posterior { width: 25%; }
+        .evidence-table .col-kontribusi { width: 18%; }
     </style>
 </head>
 <body>
 
     <!-- ==================== HEADER ==================== -->
     <div class="header">
-        <h1>Laporan Hasil Diagnosa</h1>
-        <div class="sub">Sistem Pakar Deteksi Dini Disleksia – Teorema Bayes</div>
+        <h1>Laporan Hasil Diagnosa Disleksia</h1>
+        <div class="sub">Sistem Pakar Deteksi Dini – Metode Teorema Bayes</div>
         <div class="date">Dicetak : {{ now()->format('d M Y, H:i') }}</div>
     </div>
 
@@ -149,7 +185,7 @@
         <tr>
             <td class="label">Nama Anak</td>
             <td class="value">: {{ $konsultasi->anak->nama_anak ?? '-' }}</td>
-            <td class="label" style="width: 15%;">ID Transaksi</td>
+            <td class="label" style="width: 12%;">ID Transaksi</td>
             <td class="value">: #KNS-{{ $konsultasi->id }}</td>
         </tr>
         <tr>
@@ -168,27 +204,27 @@
 
     <!-- ==================== 1. GEJALA YANG DIPILIH ==================== -->
     <div class="section-title">1. Gejala yang Dipilih</div>
+    @php
+        $gejalaTerpilih = $konsultasi->details->map(function($d) {
+            return (object) [
+                'kode' => $d->gejala->kode_gejala ?? 'G',
+                'nama' => $d->gejala->nama_gejala ?? 'Tidak diketahui',
+                'bobot' => $d->bobot ?? 0
+            ];
+        })->sortBy('kode');
+    @endphp
     <table class="data-table">
         <thead>
             <tr>
-                <th style="width: 10%;">Kode</th>
-                <th style="width: 70%;">Nama Gejala</th>
-                <th style="width: 20%;">Bobot Pakar (H)</th>
+                <th style="width: 12%;">Kode</th>
+                <th style="width: 68%;">Nama Gejala</th>
+                <th style="width: 20%;" class="text-center">Bobot (H)</th>
             </tr>
         </thead>
         <tbody>
-            @php
-                $gejalaTerpilih = $konsultasi->details->map(function($d) {
-                    return (object) [
-                        'kode' => $d->gejala->kode_gejala ?? 'G',
-                        'nama' => $d->gejala->nama_gejala ?? 'Tidak diketahui',
-                        'bobot' => $d->bobot ?? 0
-                    ];
-                });
-            @endphp
             @forelse($gejalaTerpilih as $g)
             <tr>
-                <td class="text-center">{{ $g->kode }}</td>
+                <td class="text-center"><span class="kode-gejala">{{ $g->kode }}</span></td>
                 <td>{{ $g->nama }}</td>
                 <td class="text-center font-mono">{{ number_format($g->bobot, 2) }}</td>
             </tr>
@@ -200,10 +236,10 @@
         </tbody>
     </table>
 
-    <!-- ==================== 2. PERHITUNGAN BAYES PER PENYAKIT ==================== -->
+    <!-- ==================== 2. PERHITUNGAN TEOREMA BAYES ==================== -->
     <div class="section-title">2. Perhitungan Teorema Bayes</div>
     <div class="rumus-box">
-        Rumus : P[H] = H / ΣH &nbsp;|&nbsp; Prob.Evidence = Σ (E × P[H]) &nbsp;|&nbsp; P[H|E] = (E × P[H]) / Prob.Evidence &nbsp;|&nbsp; HD = Σ (Bobot × P[H|E]) × 100%
+        Rumus : P[H] = H / ΣH &nbsp;|&nbsp; Prob.Evidence = Σ (H × P[H]) &nbsp;|&nbsp; P[H|E] = (H × P[H]) / Prob.Evidence &nbsp;|&nbsp; HD = Σ (Bobot × P[H|E]) × 100%
     </div>
 
     @php
@@ -219,34 +255,34 @@
         @php
             $pId = $penyakit->id;
             $rulesPenyakit = $allRules->where('penyakit_id', $pId);
-            $rulesTerpilih = $rulesPenyakit->whereIn('gejala_id', $gejalaTerpilihIds);
+            $rulesTerpilih = $rulesPenyakit->whereIn('gejala_id', $gejalaTerpilihIds)
+                ->sortBy(function($rule) {
+                    return $rule->gejala->kode_gejala ?? 'ZZZ';
+                });
             if ($rulesTerpilih->isEmpty()) continue;
 
-            // Hitung ΣH
             $sigmaH = $rulesTerpilih->sum('bobot');
             if ($sigmaH == 0) continue;
 
-            // Hitung P[H] dan Evidence
             $arrayPH = [];
             $arrayEvidence = [];
             foreach ($rulesTerpilih as $rule) {
                 $ph = $rule->bobot / $sigmaH;
                 $arrayPH[$rule->gejala_id] = $ph;
-                // E = 1 (karena gejala dipilih)
                 $arrayEvidence[] = 1 * $ph;
             }
             $probEvidence = array_sum($arrayEvidence);
 
-            // Hitung Posterior dan HD
             $totalHD = 0;
+            $arrayPosterior = [];
             foreach ($rulesTerpilih as $rule) {
                 $ph = $arrayPH[$rule->gejala_id];
-                $posterior = (1 * $ph) / $probEvidence;
+                $posterior = ($probEvidence > 0) ? (1 * $ph) / $probEvidence : 0;
+                $arrayPosterior[$rule->gejala_id] = $posterior;
                 $totalHD += $rule->bobot * $posterior;
             }
             $persentase = round($totalHD * 100, 2);
 
-            // Simpan untuk ditampilkan
             $hasilArray[] = [
                 'penyakit' => $penyakit,
                 'sigmaH' => $sigmaH,
@@ -254,10 +290,10 @@
                 'totalHD' => $totalHD,
                 'persen' => $persentase,
                 'rules' => $rulesTerpilih,
-                'arrayPH' => $arrayPH
+                'arrayPH' => $arrayPH,
+                'arrayPosterior' => $arrayPosterior
             ];
 
-            // Cari nilai tertinggi
             if ($persentase > $maxPersen) {
                 $maxPersen = $persentase;
                 $penyakitTerpilih = $penyakit;
@@ -265,19 +301,23 @@
         @endphp
     @endforeach
 
-    <!-- Tabel per penyakit -->
+    <!-- Tabel per penyakit dengan detail perhitungan -->
     @foreach($hasilArray as $item)
-        <div style="margin-top: 12px; font-weight: 700; color: #000; border-bottom: 1px dashed #aaa; padding-bottom: 3px;">
+        <div class="sub-title">
             Kandidat : {{ $item['penyakit']->nama_penyakit }}
+            @if($item['persen'] == $maxPersen)
+                <span class="badge-winner">★ TERBESAR</span>
+            @endif
         </div>
-        <table class="data-table">
+        <table class="data-table evidence-table">
             <thead>
                 <tr>
-                    <th style="width: 25%;">Gejala</th>
-                    <th style="width: 15%;" class="text-center">Bobot (H)</th>
-                    <th style="width: 20%;" class="text-center">P[H] = H/ΣH</th>
-                    <th style="width: 20%;" class="text-center">P[H|E]</th>
-                    <th style="width: 20%;" class="text-center">Bobot × P[H|E]</th>
+                    <th class="col-gejala">Kode</th>
+                    <th class="text-center">Gejala</th>
+                    <th class="col-bobot text-center">Bobot (H)</th>
+                    <th class="col-ph text-center">P[H] = H/ΣH</th>
+                    <th class="col-posterior text-center">P[H|E]</th>
+                    <th class="col-kontribusi text-center">Bobot × P[H|E]</th>
                 </tr>
             </thead>
             <tbody>
@@ -288,10 +328,11 @@
                 @foreach($item['rules'] as $rule)
                     @php
                         $ph = $item['arrayPH'][$rule->gejala_id];
-                        $posterior = (1 * $ph) / $probEv;
+                        $posterior = $item['arrayPosterior'][$rule->gejala_id];
                         $kontribusi = $rule->bobot * $posterior;
                     @endphp
                     <tr>
+                        <td class="text-center"><span class="kode-gejala">{{ $rule->gejala->kode_gejala ?? 'G' }}</span></td>
                         <td>{{ $rule->gejala->nama_gejala ?? '-' }}</td>
                         <td class="text-center font-mono">{{ number_format($rule->bobot, 2) }}</td>
                         <td class="text-center font-mono">{{ number_format($ph, 4) }}</td>
@@ -300,9 +341,9 @@
                     </tr>
                 @endforeach
                 <tr class="bg-highlight">
-                    <td colspan="2" class="text-right">ΣH = {{ number_format($sigmaH, 2) }}</td>
-                    <td colspan="2" class="text-right">Prob.Evidence = {{ number_format($probEv, 4) }}</td>
-                    <td class="text-center font-mono" style="font-size:12px; color:#000;">
+                    <td colspan="3" class="text-right font-mono">ΣH = {{ number_format($sigmaH, 2) }}</td>
+                    <td colspan="2" class="text-right font-mono">Prob.Evidence = {{ number_format($probEv, 4) }}</td>
+                    <td class="text-center font-mono" style="font-size:11px; font-weight:700;">
                         HD = {{ number_format($item['totalHD'] * 100, 2) }}%
                     </td>
                 </tr>
@@ -310,7 +351,7 @@
         </table>
     @endforeach
 
-    <!-- ==================== 3. RANGKUMAN KESIMPULAN ==================== -->
+    <!-- ==================== 3. KESIMPULAN ==================== -->
     <div class="section-title">3. Kesimpulan</div>
     <div class="kesimpulan-box">
         @if($penyakitTerpilih)
@@ -321,9 +362,10 @@
         @endif
     </div>
 
+    <!-- ==================== 4. SARAN TINDAKAN ==================== -->
     @if(isset($konsultasi->penyakit) && $konsultasi->penyakit->solusi)
     <div class="section-title">4. Saran Tindakan</div>
-    <div style="background-color: #f7f7f7; border-left: 3px solid #000; padding: 8px 14px; margin-top: 6px;">
+    <div style="background-color: #f7f7f7; border-left: 3px solid #000; padding: 8px 14px; margin-top: 4px;">
         {{ $konsultasi->penyakit->solusi }}
     </div>
     @endif

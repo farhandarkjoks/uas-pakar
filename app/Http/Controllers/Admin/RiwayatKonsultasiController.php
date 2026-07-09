@@ -5,45 +5,40 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Konsultasi;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class RiwayatKonsultasiController extends Controller
 {
-    /**
-     * Menampilkan semua data riwayat konsultasi (Admin)
-     */
     public function index()
     {
-        // Eager loading user dan anak. 
-        // Jika data relasi tidak ditemukan, Laravel akan memberikan null, 
-        // yang nanti akan kita handle di view dengan operator null-safe (?->)
-        $riwayats = Konsultasi::with(['user', 'anak'])
+        $riwayats = Konsultasi::with(['anak.user', 'anak', 'penyakit'])
             ->latest()
             ->paginate(10);
 
         return view('admin.riwayat.index', compact('riwayats'));
     }
 
-    /**
-     * Menampilkan detail konsultasi
-     */
     public function show($id)
     {
-        // Menggunakan findOrFail agar otomatis mengeluarkan error 404 jika ID tidak ditemukan
-        $riwayat = Konsultasi::with(['user', 'anak', 'details.gejala'])->findOrFail($id);
+        try {
+            $riwayat = Konsultasi::with([
+                'anak.user',
+                'anak',
+                'details.gejala',
+                'penyakit'
+            ])->findOrFail($id);
 
-        if (request()->ajax()) {
+            return response()->json($riwayat);
+
+        } catch (\Exception $e) {
+            Log::error('Error detail riwayat: ' . $e->getMessage());
             return response()->json([
-                'success' => true,
-                'data' => $riwayat
-            ]);
+                'error' => 'Gagal mengambil data',
+                'message' => $e->getMessage()
+            ], 500);
         }
-
-        return view('admin.riwayat.show', compact('riwayat'));
     }
 
-    /**
-     * Menghapus data riwayat
-     */
     public function destroy($id)
     {
         try {
@@ -53,9 +48,8 @@ class RiwayatKonsultasiController extends Controller
             return redirect()->route('admin.riwayat.index')
                 ->with('success', 'Data riwayat konsultasi berhasil dihapus!');
         } catch (\Exception $e) {
-            // Log error jika perlu: \Log::error($e->getMessage());
             return redirect()->route('admin.riwayat.index')
-                ->with('error', 'Gagal menghapus data: Terjadi kesalahan pada sistem.');
+                ->with('error', 'Gagal menghapus data: ' . $e->getMessage());
         }
     }
 }

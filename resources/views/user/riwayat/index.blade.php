@@ -161,124 +161,122 @@
 
         </div>
 
-        <!-- ====== MODAL DETAIL (tidak berubah) ====== -->
-        <div x-show="openModal" 
-             x-transition:enter="transition ease-out duration-300"
-             x-transition:enter-start="opacity-0 scale-95"
-             x-transition:enter-end="opacity-100 scale-100"
-             x-transition:leave="transition ease-in duration-200"
-             x-transition:leave-start="opacity-100 scale-100"
-             x-transition:leave-end="opacity-0 scale-95"
-             class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm" 
-             x-cloak>
-            <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-hidden" 
-                 @click.away="openModal = false">
-                
-                <!-- Modal Header -->
-                <div class="sticky top-0 bg-white border-b border-gray-100 px-6 py-4 flex justify-between items-center">
-                    <h2 class="text-lg font-bold text-gray-800 flex items-center gap-2">
-                        <span class="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 text-sm font-bold">
-                            <i class="fas fa-file-medical"></i>
-                        </span>
-                        Detail Diagnosa
-                    </h2>
-                    <button @click="openModal = false" 
-                            class="p-2 hover:bg-gray-100 rounded-lg transition-all duration-200 hover:rotate-90">
-                        <i class="fas fa-times text-gray-500"></i>
-                    </button>
-                </div>
-                
-                <!-- Modal Body -->
-                <div class="p-6 overflow-y-auto max-h-[calc(90vh-130px)]">
-                    <!-- Loading State -->
-                    <div x-show="loading" class="flex justify-center items-center py-12">
-                        <div class="w-10 h-10 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin"></div>
+ <!-- ====== MODAL DETAIL ====== -->
+<div x-show="openModal" 
+     x-transition:enter="transition ease-out duration-300"
+     x-transition:enter-start="opacity-0 scale-95"
+     x-transition:enter-end="opacity-100 scale-100"
+     x-transition:leave="transition ease-in duration-200"
+     x-transition:leave-start="opacity-100 scale-100"
+     x-transition:leave-end="opacity-0 scale-95"
+     class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm" 
+     x-cloak>
+    <!-- Modal lebih lebar: max-w-3xl (untuk landscape) -->
+    <div class="bg-white rounded-3xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-hidden" 
+         @click.away="openModal = false">
+        
+        <!-- Modal Header lebih kompak -->
+        <div class="sticky top-0 bg-white border-b border-gray-100 px-5 py-3 flex justify-between items-center">
+            <h2 class="text-base font-bold text-gray-800 flex items-center gap-2">
+                <span class="w-7 h-7 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 text-sm font-bold">
+                    <i class="fas fa-file-medical"></i>
+                </span>
+                Detail Diagnosa
+            </h2>
+            <button @click="openModal = false" 
+                    class="p-1.5 hover:bg-gray-100 rounded-lg transition-all duration-200 hover:rotate-90">
+                <i class="fas fa-times text-gray-500"></i>
+            </button>
+        </div>
+        
+        <!-- Modal Body dengan padding lebih kecil -->
+        <div class="p-5 overflow-y-auto max-h-[calc(90vh-110px)]">
+            <!-- Loading State -->
+            <div x-show="loading" class="flex justify-center items-center py-8">
+                <div class="w-8 h-8 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin"></div>
+            </div>
+
+            <!-- Content -->
+            <template x-if="riwayat && !loading">
+                <div class="space-y-4">
+                    <!-- Informasi Anak & Tanggal - grid 2 kolom -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-gray-50 rounded-xl p-3 border border-gray-100">
+                            <p class="text-[10px] text-gray-500 font-medium uppercase tracking-wider">Nama Anak</p>
+                            <p class="text-sm font-semibold text-gray-800 mt-1" x-text="riwayat.anak?.nama_anak || '-'"></p>
+                        </div>
+                        <div class="bg-gray-50 rounded-xl p-3 border border-gray-100">
+                            <p class="text-[10px] text-gray-500 font-medium uppercase tracking-wider">Tanggal Konsultasi</p>
+                            <p class="text-sm font-semibold text-gray-800 mt-1" x-text="new Date(riwayat.created_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })"></p>
+                        </div>
                     </div>
 
-                    <!-- Content -->
-                    <template x-if="riwayat && !loading">
-                        <div class="space-y-5">
-                            <!-- Informasi Anak & Tanggal -->
-                            <div class="grid grid-cols-2 gap-4">
-                                <div class="bg-gray-50 rounded-xl p-4 border border-gray-100">
-                                    <p class="text-xs text-gray-500 font-medium uppercase tracking-wider">Nama Anak</p>
-                                    <p class="text-sm font-semibold text-gray-800 mt-1.5" x-text="riwayat.anak?.nama_anak || '-'"></p>
-                                </div>
-                                <div class="bg-gray-50 rounded-xl p-4 border border-gray-100">
-                                    <p class="text-xs text-gray-500 font-medium uppercase tracking-wider">Tanggal Konsultasi</p>
-                                    <p class="text-sm font-semibold text-gray-800 mt-1.5" x-text="new Date(riwayat.created_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })"></p>
-                                </div>
-                            </div>
-
-                            <!-- Hasil Diagnosa dengan Progress Bar -->
-                            <div class="bg-gradient-to-br from-indigo-50 via-indigo-50/50 to-white rounded-xl p-5 border border-indigo-100">
-                                <p class="text-xs text-gray-500 font-medium uppercase tracking-wider">Hasil Diagnosa</p>
-                                <div class="flex items-center justify-between mt-1.5">
-                                    <p class="text-lg font-bold text-gray-800" 
-                                       x-text="riwayat.penyakit?.nama_penyakit || riwayat.kesimpulan || '-'"></p>
-                                    <span class="text-sm font-semibold text-indigo-600" x-text="(riwayat.hasil_bayes || 0) + '%'"></span>
-                                </div>
-                                <div class="mt-2 w-full bg-white/70 rounded-full h-2.5 overflow-hidden shadow-inner">
-                                    <div class="bg-gradient-to-r from-indigo-500 via-indigo-600 to-purple-500 h-2.5 rounded-full transition-all duration-1000 ease-out" 
-                                         :style="'width: ' + (riwayat.hasil_bayes || 0) + '%'"></div>
-                                </div>
-                                <p class="text-xs text-gray-400 mt-2">
-                                    Tingkat probabilitas berdasarkan analisis gejala
-                                </p>
-                            </div>
-
-                            <!-- Gejala yang Dipilih -->
-                            <div>
-                                <h3 class="font-semibold text-gray-800 text-sm mb-3 flex items-center gap-2">
-                                    <span class="w-1 h-4 bg-indigo-500 rounded-full"></span>
-                                    Gejala yang Dipilih
-                                </h3>
-                                <div class="flex flex-wrap gap-2">
-                                    <template x-for="detail in riwayat.detail_konsultasi" :key="detail.id">
-                                        <span class="px-3 py-1.5 bg-gray-100 text-gray-700 rounded-lg text-xs font-medium border border-gray-200 hover:bg-indigo-50 hover:border-indigo-200 transition-all duration-200">
-                                            <span x-text="detail.gejala?.nama_gejala || 'Gejala tidak diketahui'"></span>
-                                        </span>
-                                    </template>
-                                </div>
-                            </div>
-
-                            <!-- ====== SOLUSI ====== -->
-                            <div x-data="{ solusi: riwayat.penyakit?.solusi || riwayat.solusi || '' }"
-                                 x-show="solusi"
-                                 x-transition:enter.delay.300ms
-                                 class="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-xl p-4 mt-2 shadow-sm">
-                                <h4 class="font-bold text-blue-800 flex items-center gap-2 text-sm">
-                                    <i class="fas fa-lightbulb text-yellow-500"></i> 
-                                    Saran Tindakan
-                                </h4>
-                                <p class="text-blue-700 text-sm leading-relaxed mt-1.5" 
-                                   x-text="solusi">
-                                </p>
-                            </div>
-
-                            <!-- Jika tidak ada solusi -->
-                            <div x-data="{ solusi: riwayat.penyakit?.solusi || riwayat.solusi || '' }"
-                                 x-show="!solusi"
-                                 x-transition:enter.delay.300ms
-                                 class="bg-gray-50 border border-gray-200 rounded-xl p-4 mt-2 text-center">
-                                <p class="text-gray-400 text-sm">
-                                    <i class="fas fa-info-circle mr-1"></i> Tidak ada saran untuk diagnosa ini
-                                </p>
-                            </div>
+                    <!-- Hasil Diagnosa dengan Progress Bar -->
+                    <div class="bg-gradient-to-br from-indigo-50 via-indigo-50/50 to-white rounded-xl p-4 border border-indigo-100">
+                        <p class="text-[10px] text-gray-500 font-medium uppercase tracking-wider">Hasil Diagnosa</p>
+                        <div class="flex items-center justify-between mt-1">
+                            <p class="text-base font-bold text-gray-800" 
+                               x-text="riwayat.penyakit?.nama_penyakit || riwayat.kesimpulan || '-'"></p>
+                            <span class="text-sm font-semibold text-indigo-600" x-text="(riwayat.hasil_bayes || 0) + '%'"></span>
                         </div>
-                    </template>
+                        <div class="mt-2 w-full bg-white/70 rounded-full h-2 overflow-hidden shadow-inner">
+                            <div class="bg-gradient-to-r from-indigo-500 via-indigo-600 to-purple-500 h-2 rounded-full transition-all duration-1000 ease-out" 
+                                 :style="'width: ' + (riwayat.hasil_bayes || 0) + '%'"></div>
+                        </div>
+                        <p class="text-[10px] text-gray-400 mt-1">Tingkat probabilitas berdasarkan analisis gejala</p>
+                    </div>
+
+                    <!-- Gejala yang Dipilih - Grid 2 kolom -->
+                    <div>
+                        <h3 class="font-semibold text-gray-800 text-xs mb-2 flex items-center gap-2">
+                            <span class="w-1 h-4 bg-indigo-500 rounded-full"></span>
+                            Gejala yang Dipilih
+                        </h3>
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <template x-for="detail in riwayat.details" :key="detail.id">
+                                <span class="px-2.5 py-1.5 bg-gray-100 text-gray-700 rounded-lg text-[11px] font-medium border border-gray-200 hover:bg-indigo-50 hover:border-indigo-200 transition-all duration-200 truncate" :title="detail.gejala?.nama_gejala || 'Gejala tidak diketahui'">
+                                    <span x-text="detail.gejala?.nama_gejala || 'Gejala tidak diketahui'"></span>
+                                </span>
+                            </template>
+                        </div>
+                    </div>
+
+                    <!-- ====== SOLUSI ====== -->
+                    <div x-data="{ solusi: riwayat.penyakit?.solusi || riwayat.solusi || '' }"
+                         x-show="solusi"
+                         x-transition:enter.delay.300ms
+                         class="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-xl p-3 shadow-sm">
+                        <h4 class="font-bold text-blue-800 flex items-center gap-2 text-xs">
+                            <i class="fas fa-lightbulb text-yellow-500"></i> 
+                            Saran Tindakan
+                        </h4>
+                        <p class="text-blue-700 text-xs leading-relaxed mt-1" 
+                           x-text="solusi">
+                        </p>
+                    </div>
+
+                    <!-- Jika tidak ada solusi -->
+                    <div x-data="{ solusi: riwayat.penyakit?.solusi || riwayat.solusi || '' }"
+                         x-show="!solusi"
+                         x-transition:enter.delay.300ms
+                         class="bg-gray-50 border border-gray-200 rounded-xl p-3 text-center">
+                        <p class="text-gray-400 text-xs">
+                            <i class="fas fa-info-circle mr-1"></i> Tidak ada saran untuk diagnosa ini
+                        </p>
+                    </div>
                 </div>
-                
-                <!-- Modal Footer -->
-                <div class="border-t border-gray-100 px-6 py-4 bg-gray-50/30">
-                    <button @click="openModal = false" 
-                            class="w-full bg-indigo-600 text-white py-2.5 rounded-xl hover:bg-indigo-700 transition-all duration-200 font-medium shadow-sm shadow-indigo-200 hover:shadow-md hover:-translate-y-0.5">
-                        <i class="fas fa-times mr-2"></i> Tutup Detail
-                    </button>
-                </div>
-            </div>
+            </template>
+        </div>
+        
+        <!-- Modal Footer lebih kompak -->
+        <div class="border-t border-gray-100 px-5 py-3 bg-gray-50/30">
+            <button @click="openModal = false" 
+                    class="w-full bg-indigo-600 text-white py-2 rounded-xl hover:bg-indigo-700 transition-all duration-200 font-medium text-sm shadow-sm shadow-indigo-200 hover:shadow-md hover:-translate-y-0.5">
+                <i class="fas fa-times mr-2"></i> Tutup Detail
+            </button>
         </div>
     </div>
+</div>
 
     <!-- ====== SWEETALERT2 ====== -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>

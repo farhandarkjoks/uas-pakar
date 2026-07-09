@@ -5,7 +5,7 @@
     <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
     <div class="py-10 px-4 sm:px-6 lg:px-8" style="background: linear-gradient(135deg, #f6f9fc 0%, #e9f2f9 100%);">
-        <div class="max-w-5xl mx-auto">
+        <div class="max-w-6xl mx-auto">
             
             <div class="bg-white rounded-3xl shadow-2xl border border-gray-100 overflow-hidden" data-aos="fade-up" data-aos-duration="800">
                 <div class="relative bg-gradient-to-r from-cyan-600 via-blue-600 to-indigo-600 px-8 py-8 text-white">
@@ -27,13 +27,15 @@
 
                 <div class="p-6 md:p-8 space-y-8">
                     
+                    <!-- ==================== LANGKAH I ==================== -->
                     <div>
                         <h3 class="text-lg font-bold text-gray-800 mb-2 flex items-center gap-2">
                             <span class="w-1.5 h-5 bg-blue-600 rounded-full inline-block"></span>
                             1. Langkah I: Mencari Nilai Probabilitas Masing-masing Gejala P[H]
                         </h3>
                         <p class="text-xs text-gray-500 mb-4 bg-blue-50 border border-blue-100 rounded-xl p-3 leading-relaxed font-mono">
-                            Rumus Standar Kampus: $$P[H] = \frac{H}{\sum H}$$
+                            Rumus: $$P[H] = \frac{H}{\sum H}$$
+                            <span class="block text-gray-400 text-[10px] mt-1">*Catatan: Ketika dijumlahkan semua total P[H] pada penyakit harus bernilai = 1 atau 0.99</span>
                         </p>
 
                         @foreach($daftarPenyakit as $penyakit)
@@ -51,7 +53,7 @@
                                             <tr>
                                                 <th class="px-6 py-3">Kode & Nama Gejala Terpilih</th>
                                                 <th class="px-6 py-3 text-center">Nilai Bobot Aturan (H)</th>
-                                                <th class="px-6 py-3 text-center">Substitusi ($H / \sum H$)</th>
+                                                <th class="px-6 py-3 text-center">Substitusi (\(H / \sum H\))</th>
                                                 <th class="px-6 py-3 text-center">Hasil P[H]</th>
                                             </tr>
                                         </thead>
@@ -84,6 +86,7 @@
                         @endforeach
                     </div>
 
+                    <!-- ==================== LANGKAH II & III ==================== -->
                     <div>
                         <h3 class="text-lg font-bold text-gray-800 mb-2 flex items-center gap-2">
                             <span class="w-1.5 h-5 bg-blue-600 rounded-full inline-block"></span>
@@ -91,80 +94,95 @@
                         </h3>
                         <div class="text-xs text-gray-500 mb-4 bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1 font-mono">
                             <p>&bull; \(\text{Probabilitas Evidence} = \sum [P(E|H) \times P(H)]\)</p>
-                            <p>&bull; \(\text{Posterior P(H|E)} = \frac{P(E|H) \times P(H)}{\text{Probabilitas Evidence}}\)</p>
+                            <p>&bull; \(\text{Posterior P(H|E)} = \dfrac{P(E|H) \times P(H)}{\text{Probabilitas Evidence}}\)</p>
                             <p>&bull; \(\text{Hasil Diagnosa Akhir} = \sum [\text{Bobot} \times \text{Posterior P(H|E)}] \times 100\%\)</p>
                         </div>
                         
-                        <div class="overflow-x-auto border border-gray-200 rounded-2xl">
-                            <table class="w-full text-sm text-left text-gray-500">
-                                <thead class="text-xs text-white uppercase bg-slate-800">
-                                    <tr>
-                                        <th class="px-6 py-4">Kategori Target Klasifikasi</th>
-                                        <th class="px-6 py-4 text-center">Probabilitas Evidence</th>
-                                        <th class="px-6 py-4 text-center">Rumus Komparasi Nilas Akhir</th>
-                                        <th class="px-6 py-4 text-center bg-slate-900">Total Akhir (%)</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="divide-y divide-gray-200 bg-white">
-                                    @php
-                                        $nilaiMaks = 0;
-                                        $diagnosaFinal = 'Tidak Terdeteksi';
-                                    @endphp
-                                    @foreach($daftarPenyakit as $penyakit)
-                                        @php
-                                            $rulesCocok = $allRules->where('penyakit_id', $penyakit->id)->whereIn('gejala_id', $gejalaTerpilihIds);
-                                        @endphp
-                                        
-                                        @if(!$rulesCocok->isEmpty())
-                                            @php
-                                                $sigmaH = $rulesCocok->sum('bobot');
-                                                $arrayEvidenceH = [];
-                                                $arrayPH = [];
-                                                
-                                                foreach ($rulesCocok as $rule) {
-                                                    $nilaiPH = $rule->bobot / ($sigmaH ?: 1);
-                                                    $arrayPH[$rule->gejala_id] = $nilaiPH;
-                                                    $arrayEvidenceH[] = $rule->bobot * $nilaiPH;
-                                                }
-                                                
-                                                $probEvidence = array_sum($arrayEvidenceH);
-                                                $totalHasilDiagnosa = 0;
-                                                
-                                                foreach ($rulesCocok as $rule) {
-                                                    $nilaiPH = $arrayPH[$rule->gejala_id];
-                                                    $posteriorGejala = ($probEvidence > 0) ? ($rule->bobot * $nilaiPH) / $probEvidence : 0;
-                                                    $totalHasilDiagnosa += ($rule->bobot * $posteriorGejala);
-                                                }
-                                                
-                                                $persenCetak = round($totalHasilDiagnosa * 100, 2);
-                                                $isWinner = ($persenCetak == $nilaiTertinggi && $penyakit->nama_penyakit === $penyakitTerbesar);
-                                            @endphp
-                                            <tr class="{{ $isWinner ? 'bg-emerald-50/60 font-bold border-2 border-emerald-500' : '' }}">
-                                                <td class="px-6 py-4 text-gray-900">
-                                                    <div class="flex items-center gap-2">
-                                                        {{ $penyakit->nama_penyakit }}
-                                                        @if($isWinner)
-                                                            <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-md border border-emerald-200 flex items-center gap-1">
-                                                                ⭐ Terbesar
-                                                            </span>
-                                                        @endif
-                                                    </div>
+                        @foreach($daftarPenyakit as $penyakit)
+                            @php
+                                $rulesCocok = $allRules->where('penyakit_id', $penyakit->id)->whereIn('gejala_id', $gejalaTerpilihIds);
+                            @endphp
+                            
+                            @if(!$rulesCocok->isEmpty())
+                                @php
+                                    $sigmaH = $rulesCocok->sum('bobot');
+                                    $arrayPH = [];
+                                    foreach ($rulesCocok as $rule) {
+                                        $arrayPH[$rule->gejala_id] = $rule->bobot / ($sigmaH ?: 1);
+                                    }
+                                    $probEvidence = 0;
+                                    foreach ($rulesCocok as $rule) {
+                                        $probEvidence += $rule->bobot * $arrayPH[$rule->gejala_id];
+                                    }
+                                    $totalHasilDiagnosa = 0;
+                                    $arrayPosterior = [];
+                                    foreach ($rulesCocok as $rule) {
+                                        $posterior = ($probEvidence > 0) ? ($rule->bobot * $arrayPH[$rule->gejala_id]) / $probEvidence : 0;
+                                        $arrayPosterior[$rule->gejala_id] = $posterior;
+                                        $totalHasilDiagnosa += $rule->bobot * $posterior;
+                                    }
+                                    $persen = round($totalHasilDiagnosa * 100, 2);
+                                    $isWinner = ($persen == $nilaiTertinggi && $penyakit->nama_penyakit === $penyakitTerbesar);
+                                @endphp
+
+                                <div class="mt-6 mb-2 font-bold text-sm text-cyan-700 flex items-center gap-2">
+                                    <i class="fas fa-calculator"></i> Perhitungan untuk: {{ $penyakit->nama_penyakit }}
+                                    @if($isWinner)
+                                        <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-md border border-emerald-200 flex items-center gap-1">
+                                            ⭐ Terbesar
+                                        </span>
+                                    @endif
+                                </div>
+
+                                <div class="overflow-x-auto border border-gray-200 rounded-2xl mb-6">
+                                    <table class="w-full text-sm text-left text-gray-500">
+                                        <thead class="text-xs text-gray-700 uppercase bg-gray-50 border-b border-gray-200">
+                                            <tr>
+                                                <th class="px-6 py-3">Kode Gejala</th>
+                                                <th class="px-6 py-3 text-center">Bobot (H)</th>
+                                                <th class="px-6 py-3 text-center">P[H] = H / ΣH</th>
+                                                <th class="px-6 py-3 text-center">P[H|E] = (H × P[H]) / Prob.Evidence</th>
+                                                <th class="px-6 py-3 text-center">Bobot × P[H|E]</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-gray-200 bg-white">
+                                            @foreach($rulesCocok as $rule)
+                                                @php
+                                                    $ph = $arrayPH[$rule->gejala_id];
+                                                    $posterior = $arrayPosterior[$rule->gejala_id];
+                                                    $kontribusi = $rule->bobot * $posterior;
+                                                @endphp
+                                                <tr>
+                                                    <td class="px-6 py-4 font-medium text-gray-900">
+                                                        <span class="bg-blue-100 text-blue-800 text-xs px-2 py-0.5 rounded font-mono">
+                                                            {{ $rule->gejala->kode_gejala ?? 'G' }}
+                                                        </span>
+                                                    </td>
+                                                    <td class="px-6 py-4 text-center font-mono text-gray-700">{{ number_format($rule->bobot, 2) }}</td>
+                                                    <td class="px-6 py-4 text-center font-mono">{{ number_format($ph, 4) }}</td>
+                                                    <td class="px-6 py-4 text-center font-mono bg-cyan-50/50 text-cyan-700 font-semibold">{{ number_format($posterior, 4) }}</td>
+                                                    <td class="px-6 py-4 text-center font-mono bg-indigo-50/50 text-indigo-700 font-semibold">{{ number_format($kontribusi, 4) }}</td>
+                                                </tr>
+                                            @endforeach
+                                            <tr class="bg-gray-50/80 font-bold border-t border-gray-200 text-gray-800">
+                                                <td class="px-6 py-3 text-right" colspan="2">
+                                                    Probabilitas Evidence = {{ number_format($probEvidence, 4) }}
                                                 </td>
-                                                <td class="px-6 py-4 text-center font-mono text-gray-600">{{ number_format($probEvidence, 4) }}</td>
-                                                <td class="px-6 py-4 text-center text-xs text-gray-400 font-mono">
-                                                    \(\sum\) (Bobot &times; Posterior)
+                                                <td class="px-6 py-3 text-right" colspan="2">
+                                                    Total Hasil Diagnosa (HD) = {{ number_format($totalHasilDiagnosa, 4) }}
                                                 </td>
-                                                <td class="px-6 py-4 text-center font-mono text-base bg-slate-50/50 {{ $isWinner ? 'text-emerald-600 font-black' : 'text-gray-700' }}">
-                                                    {{ $persenCetak }}%
+                                                <td class="px-6 py-3 text-center font-mono text-base text-emerald-600">
+                                                    {{ $persen }}%
                                                 </td>
                                             </tr>
-                                        @endif
-                                    @endforeach
-                                </tbody>
-                            </table>
-                        </div>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            @endif
+                        @endforeach
                     </div>
 
+                    <!-- ==================== KESIMPULAN ==================== -->
                     <div class="bg-gradient-to-r from-emerald-50 to-green-50 border border-emerald-200 rounded-2xl p-5">
                         <h4 class="text-emerald-900 font-bold text-sm flex items-center gap-2 mb-1">
                             <i class="fas fa-graduation-cap text-emerald-500"></i> Kesimpulan Verifikasi Akademik Kampus
@@ -175,9 +193,12 @@
                         </p>
                     </div>
 
-                    <div class="pt-4 border-t border-gray-100 flex justify-end">
+                    <div class="pt-4 border-t border-gray-100 flex flex-wrap gap-3 justify-end">
                         <a href="{{ route('user.konsultasi.pdf', $konsultasi->id) }}" class="inline-flex items-center gap-2 bg-rose-600 hover:bg-rose-700 text-white font-bold px-6 py-3 rounded-xl text-sm shadow-md transition">
                             <i class="fas fa-file-pdf"></i> Unduh Berkas Hasil Cetak (PDF)
+                        </a>
+                        <a href="{{ route('user.konsultasi.hasil', $konsultasi->id) }}" class="inline-flex items-center gap-2 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold px-6 py-3 rounded-xl text-sm transition">
+                            <i class="fas fa-arrow-left"></i> Kembali
                         </a>
                     </div>
 

@@ -1,26 +1,26 @@
 <nav class="bg-white border-b border-gray-200 fixed top-0 right-0 left-0 h-16 z-40 transition-all duration-300 shadow-sm">
     <div class="px-4 sm:px-6 lg:px-8 h-full">
         <div class="flex justify-between items-center h-full">
-            
-            <!-- Logo Kiri -->
-            <div class="flex items-center gap-2">
-                <span class="text-lg font-bold text-indigo-700">
-                  Disleksia Detector
-                </span>
-            </div>
-<main>
-    @yield('content')
-</main>
+<!-- Logo Kiri -->
+<a href="{{ route('user.dashboard') }}" class="flex items-center gap-2.5 group">
+    <div class="w-8 h-8 bg-gradient-to-br from-indigo-500 to-teal-400 rounded-lg flex items-center justify-center shadow-md shadow-indigo-200 group-hover:scale-105 transition duration-300">
+        <i class="fas fa-user-md text-white text-sm"></i>
+    </div>
+    <span class="text-lg font-bold tracking-tight">
+        <span class="text-indigo-600">Deteksi</span><span class="text-teal-500">Disleksia</span>
+    </span>
+</a>
+
             <!-- Menu User - Tengah -->
             <div class="hidden md:flex items-center gap-1">
                 <a href="{{ route('user.dashboard') }}" 
                    class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 hover:bg-indigo-50 hover:text-indigo-700 {{ request()->routeIs('user.dashboard') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-600' }}">
                     Dashboard
                 </a>
-<a href="{{ route('user.konsultasi.index') }}" 
-   class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 hover:bg-indigo-50 hover:text-indigo-700 {{ request()->routeIs('user.konsultasi.index') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-600' }}">
-    Konsultasi
-</a>
+                <a href="{{ route('user.konsultasi.index') }}" 
+                   class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 hover:bg-indigo-50 hover:text-indigo-700 {{ request()->routeIs('user.konsultasi.index') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-600' }}">
+                    Konsultasi
+                </a>
                 <a href="{{ route('user.riwayat.index') }}" 
                    class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 hover:bg-indigo-50 hover:text-indigo-700 {{ request()->routeIs('user.riwayat.index') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-600' }}">
                     Riwayat Deteksi
@@ -28,6 +28,11 @@
                 <a href="{{ route('user.anak.index') }}" 
                    class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 hover:bg-indigo-50 hover:text-indigo-700 {{ request()->routeIs('user.anak.*') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-600' }}">
                     Profil Anak
+                </a>
+                <!-- ===== TAMBAHAN: TENTANG PAKAR ===== -->
+                <a href="{{ route('user.tentang-pakar') }}" 
+                   class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 hover:bg-indigo-50 hover:text-indigo-700 {{ request()->routeIs('user.tentang-pakar') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-600' }}">
+                    Tentang Pakar
                 </a>
             </div>
 

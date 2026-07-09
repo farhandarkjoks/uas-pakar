@@ -151,11 +151,11 @@
                     <div class="flex items-center justify-between p-3.5 bg-gray-50 rounded-xl hover:bg-indigo-50/40 transition-all duration-200 group border border-transparent hover:border-indigo-100/50">
                         <div class="flex items-center gap-3">
                             <div class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-indigo-600 text-white flex items-center justify-center font-bold text-sm shadow-md shadow-indigo-100">
-                                {{ Str::upper(Str::substr($item->anak->nama ?? '?', 0, 1)) }}
+                                {{ Str::upper(Str::substr($item->anak->nama_anak ?? '?', 0, 1)) }}
                             </div>
                             <div>
                                 <p class="font-semibold text-sm text-gray-800 group-hover:text-indigo-700 transition-colors">
-                                    {{ $item->anak->nama ?? 'Tidak diketahui' }}
+                                    {{ $item->anak->nama_anak ?? 'Tidak diketahui' }}
                                 </p>
                                 <p class="text-xs text-gray-400 mt-0.5">{{ $item->created_at->diffForHumans() }}</p>
                             </div>
@@ -166,7 +166,7 @@
                                    (($item->hasil_bayes ?? 0) >= 40 ? 'bg-amber-50 text-amber-700' : 'bg-emerald-50 text-emerald-700') }}">
                                 {{ $item->hasil_bayes ?? 0 }}%
                             </span>
-                            <p class="text-[10px] text-gray-400 mt-1">by {{ $item->user->name ?? 'Unknown' }}</p>
+                            <p class="text-[10px] text-gray-400 mt-1">by {{ $item->user->name ?? 'User tidak diketahui' }}</p>
                         </div>
                     </div>
                 @empty
@@ -261,7 +261,7 @@
         </div>
     </div>
 </div>
-<!-- ===== TAMBAHKAN CSS INI UNTUK PERBAIKAN SPASI ===== -->
+
 <style>
     /* Perbaikan jarak untuk dashboard */
     .space-y-8 {
